@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salus</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Salus">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#2f6e5a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --text:#1d2421; --muted:#6b736f; --accent:#2f6e5a; --done:#e3f1ea; --line:#e4e1da; --warn:#b4561f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141816; --card:#1e2421; --text:#eef1ef; --muted:#9aa39e; --accent:#5fbf9b; --done:#1f3a2f; --line:#2c3430; --warn:#f0a070; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0 auto; background:var(--bg); color:var(--text); font:16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         padding: env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom)); max-width:560px; }
+  h1 { font-size:28px; margin:20px 0 2px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:24px 0 8px; }
+  .sub { color:var(--muted); margin:0 0 8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .doses { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .dose { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; text-align:left; color:var(--text); font:inherit; cursor:pointer; }
+  .dose b { display:block; font-size:17px; }
+  .dose span { color:var(--muted); font-size:14px; }
+  .dose.taken { background:var(--done); border-color:var(--accent); }
+  .dose.taken span { color:var(--accent); font-weight:600; }
+  .row { display:flex; justify-content:space-between; gap:8px; padding:8px 0; border-top:1px solid var(--line); }
+  .row:first-child { border-top:0; }
+  .muted { color:var(--muted); font-size:14px; }
+  .warn { color:var(--warn); }
+  button.link { background:none; border:0; color:var(--accent); font:inherit; padding:0; cursor:pointer; }
+  button.small, button.primary { border:1px solid var(--line); background:none; color:var(--text); border-radius:8px; padding:6px 12px; font:inherit; font-size:15px; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  input[type=email], input[type=text], input[type=password] { width:100%; font:inherit; padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--text); margin:6px 0; }
+  .toast { position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:var(--text); color:var(--bg);
+           padding:12px 16px; border-radius:12px; display:none; gap:14px; align-items:center; box-shadow:0 4px 20px rgba(0,0,0,.2); white-space:nowrap; }
+  .toast.show { display:flex; }
+  .toast button { background:none; border:0; color:var(--bg); font:inherit; font-weight:700; text-decoration:underline; cursor:pointer; }
+  textarea { width:100%; min-height:200px; font:14px/1.4 ui-monospace, Menlo, monospace; border:1px solid var(--line); border-radius:10px; padding:10px; background:var(--card); color:var(--text); }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+  code { font-size:13px; word-break:break-all; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+  <h1>Salus</h1>
+  <p class="sub" id="today"></p>
+  <p class="muted warn" id="status" hidden></p>
+
+  <!-- Sign-in screen -->
+  <section id="login" hidden>
+    <h2>Sign in</h2>
+    <div class="card">
+      <p class="muted">Your logs are saved in your private online database, so they show up on your phone and computer.</p>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+      <input type="password" id="password" placeholder="Password (at least 8 characters)" autocomplete="current-password">
+      <div class="actions"><button class="primary" id="signIn">Sign in</button><button class="link" id="signUp">First time? Create my account</button></div>
+      <p class="muted warn" id="loginMsg"></p>
+    </div>
+  </section>
+
+  <!-- Main app -->
+  <main id="app" hidden>
+    <h2>Log a dose</h2>
+    <div class="doses" id="doses"></div>
+
+    <h2>Current routine</h2>
+    <div class="card" id="routine"></div>
+    <div class="actions"><button class="link" id="editBtn">Edit routine</button></div>
+    <div id="editor" hidden>
+      <p class="muted">One supplement per line: <code>Name | amount | slots</code>. Slots: morning, midday, catchup, evening.</p>
+      <textarea id="routineText"></textarea>
+      <div class="actions"><button class="small" id="saveRoutine">Save</button><button class="small" id="cancelRoutine">Cancel</button></div>
+    </div>
+
+    <h2>Recent log</h2>
+    <div class="card" id="history"></div>
+
+    <h2>Account & NFC links</h2>
+    <div class="card">
+      <div class="row"><span class="muted" id="who"></span><button class="link" id="signOut">Sign out</button></div>
+      <p class="muted" style="margin-top:10px">Links to write on NFC stickers:</p>
+      <div id="links"></div>
+      <div class="actions"><button class="small" id="exportBtn">Download my data</button></div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"><span id="toastMsg"></span><button id="undoBtn">Undo</button></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script>
+const SLOTS = [
+  { id:"morning", label:"Morning" },
+  { id:"midday",  label:"Midday" },
+  { id:"catchup", label:"Catch-up evening" },
+  { id:"evening", label:"Evening" },
+];
+// Placeholder routine (a guess): replace it with yours via "Edit routine".
+const DEFAULT_ROUTINE = [
+  { name:"Vitamin D3", amount:"2000 IU", slots:["morning"] },
+  { name:"Omega-3", amount:"1 capsule", slots:["midday"] },
+  { name:"Magnesium", amount:"200 mg", slots:["evening","catchup"] },
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const dayKey = d => { const x = new Date(d); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
+const time = d => new Date(d).toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" });
+const slotLabel = id => (SLOTS.find(s => s.id === id) || {}).label || id;
+
+// ---- Local copy: shown instantly, and keeps doses taken offline until they can be sent ----
+const CACHE = "supplements-cache-v2";
+function loadCache() {
+  try { const d = JSON.parse(localStorage.getItem(CACHE)); if (d && d.log) return Object.assign({ pending: [] }, d); } catch (e) {}
+  return { routine: null, log: [], pending: [] };
+}
+let data = loadCache();
+function saveCache() { try { localStorage.setItem(CACHE, JSON.stringify(data)); } catch (e) {} }
+
+function status(msg) { $("status").textContent = msg || ""; $("status").hidden = !msg; }
+
+// ---- Connect to Supabase ----
+const cfg = window.APP_CONFIG || {};
+let db = null, user = null;
+if (!window.supabase || !cfg.SUPABASE_URL || cfg.SUPABASE_URL.startsWith("PASTE")) {
+  status(window.supabase ? "Setup needed: add your Supabase details to config.js." : "Can't reach the internet to load the app's database tools.");
+} else {
+  db = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: true } });
+}
+
+// ---- Sign-in with email + password ----
+const creds = () => ({ email: $("email").value.trim(), password: $("password").value });
+$("signIn").onclick = async () => {
+  $("loginMsg").textContent = "Signing in…";
+  const { data: d, error } = await db.auth.signInWithPassword(creds());
+  if (error) { $("loginMsg").textContent = error.message; return; }
+  $("loginMsg").textContent = "";
+  await onSignedIn(d.user);
+};
+$("signUp").onclick = async () => {
+  const c = creds();
+  if (!c.email || c.password.length < 8) { $("loginMsg").textContent = "Enter your email and a password of at least 8 characters."; return; }
+  $("loginMsg").textContent = "Creating your account…";
+  const { data: d, error } = await db.auth.signUp(c);
+  if (error) { $("loginMsg").textContent = error.message; return; }
+  if (d.session) { $("loginMsg").textContent = ""; await onSignedIn(d.user); }
+  else $("loginMsg").textContent = "Account created. Supabase sent you a confirmation email: tap its link, then come back here and tap Sign in.";
+};
+$("signOut").onclick = async () => { await db.auth.signOut(); data = { routine: null, log: [], pending: [] }; saveCache(); showLogin(); };
+
+function showLogin() { $("login").hidden = false; $("app").hidden = true; }
+
+async function onSignedIn(u) {
+  user = u;
+  $("login").hidden = true; $("app").hidden = false;
+  $("who").textContent = "Signed in as " + (u.email || "you");
+  render();
+  await sync();
+}
+
+// ---- Talking to the database ----
+async function sync() {
+  if (!db || !user) return;
+  // 1. Send doses that were logged while offline
+  if (data.pending.length) {
+    const rows = data.pending.map(p => ({ id: p.id, slot: p.slot, taken_at: new Date(p.t).toISOString(), source: p.source }));
+    const { error } = await db.from("doses").upsert(rows, { onConflict: "id", ignoreDuplicates: true });
+    if (!error) { data.pending = []; saveCache(); }
+  }
+  // 2. Fetch the latest 60 doses and the routine
+  const [doses, routine] = await Promise.all([
+    db.from("doses").select("id, slot, taken_at, source").order("taken_at", { ascending: false }).limit(60),
+    db.from("routines").select("items").maybeSingle(),
+  ]);
+  if (doses.error || routine.error) { status("Offline: showing your saved copy. New doses will sync later."); render(); return; }
+  status("");
+  data.log = doses.data.map(r => ({ id: r.id, slot: r.slot, t: Date.parse(r.taken_at), source: r.source })).reverse();
+  data.routine = routine.data ? routine.data.items : null;
+  saveCache(); render();
+}
+
+const newId = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
+
+function todays(slot) { const k = dayKey(Date.now()); return allDoses().filter(e => e.slot === slot && dayKey(e.t) === k); }
+function allDoses() { return data.log.concat(data.pending).sort((a, b) => a.t - b.t); }
+
+let undoTimer, lastEntry;
+async function logDose(slot, source) {
+  if (!SLOTS.some(s => s.id === slot)) return;
+  lastEntry = { id: newId(), slot, t: Date.now(), source };
+  data.pending.push(lastEntry); saveCache(); render();
+  const again = todays(slot).length > 1 ? " (again today)" : "";
+  $("toastMsg").textContent = slotLabel(slot) + " dose logged" + again;
+  $("toast").classList.add("show");
+  clearTimeout(undoTimer); undoTimer = setTimeout(() => $("toast").classList.remove("show"), 6000);
+  await sync();
+}
+$("undoBtn").onclick = async () => {
+  const e = lastEntry; if (!e) return;
+  $("toast").classList.remove("show");
+  data.pending = data.pending.filter(p => p.id !== e.id);
+  data.log = data.log.filter(p => p.id !== e.id);
+  saveCache(); render();
+  if (db && user) await db.from("doses").delete().eq("id", e.id);
+};
+
+// ---- Screen ----
+function render() {
+  $("today").textContent = new Date().toLocaleDateString([], { weekday:"long", day:"numeric", month:"long" });
+  $("doses").innerHTML = SLOTS.map(s => {
+    const t = todays(s.id);
+    return `<button class="dose ${t.length ? "taken" : ""}" data-slot="${s.id}">
+      <b>${s.label}</b><span>${t.length ? "Taken " + time(t[t.length-1].t) : "Tap to log"}</span></button>`;
+  }).join("");
+  document.querySelectorAll(".dose").forEach(b => b.onclick = () => logDose(b.dataset.slot, "app"));
+
+  const routine = data.routine || DEFAULT_ROUTINE;
+  $("routine").innerHTML = (data.routine ? "" : `<p class="muted">Example routine. Tap “Edit routine” to put in yours.</p>`) + (SLOTS.map(s => {
+    const items = routine.filter(r => r.slots.includes(s.id));
+    if (!items.length) return "";
+    return `<div class="row"><b>${s.label}</b><span class="muted" style="text-align:right">${items.map(r => esc(r.name) + (r.amount ? " · " + esc(r.amount) : "")).join("<br>")}</span></div>`;
+  }).join("") || `<span class="muted">No supplements yet.</span>`);
+
+  const recent = allDoses().slice(-15).reverse();
+  $("history").innerHTML = recent.length ? recent.map(e =>
+    `<div class="row"><span>${slotLabel(e.slot)}</span><span class="muted">${new Date(e.t).toLocaleDateString([], { day:"numeric", month:"short" })} ${time(e.t)}${e.source === "nfc" ? " · NFC" : ""}${data.pending.includes(e) ? " · not synced yet" : ""}</span></div>`
+  ).join("") : `<span class="muted">Nothing logged yet.</span>`;
+
+  const base = location.origin + location.pathname;
+  $("links").innerHTML = SLOTS.map(s => `<div class="row"><span>${s.label}</span><code>${esc(base)}?log=${s.id}</code></div>`).join("");
+}
+
+// ---- Routine editor ----
+$("editBtn").onclick = () => {
+  $("routineText").value = (data.routine || DEFAULT_ROUTINE).map(r => [r.name, r.amount, r.slots.join(", ")].join(" | ")).join("\n");
+  $("editor").hidden = false;
+};
+$("cancelRoutine").onclick = () => $("editor").hidden = true;
+$("saveRoutine").onclick = async () => {
+  data.routine = $("routineText").value.split("\n").map(l => l.split("|").map(x => x.trim())).filter(p => p[0])
+    .map(([name, amount = "", slots = ""]) => ({ name, amount,
+      slots: slots.toLowerCase().split(/[,\s]+/).map(x => x.replace("catch-up", "catchup")).filter(x => SLOTS.some(s => s.id === x)) }));
+  saveCache(); $("editor").hidden = true; render();
+  if (db && user) {
+    const { error } = await db.from("routines").upsert({ user_id: user.id, items: data.routine, updated_at: new Date().toISOString() });
+    if (error) status("Couldn't save the routine online: " + error.message);
+  }
+};
+
+// ---- Download everything as a file ----
+$("exportBtn").onclick = async () => {
+  let rows = allDoses();
+  if (db && user) { const r = await db.from("doses").select("slot, taken_at, source").order("taken_at"); if (!r.error) rows = r.data; }
+  const blob = new Blob([JSON.stringify({ routine: data.routine, doses: rows }, null, 2)], { type:"application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "supplements-" + dayKey(Date.now()) + ".json"; a.click();
+};
+
+// ---- Start ----
+(async () => {
+  const params = new URLSearchParams(location.search);
+  const nfcSlot = params.get("log");
+  if (nfcSlot) history.replaceState(null, "", location.pathname); // so a reload doesn't log twice
+
+  render();
+  if (!db) { $("app").hidden = false; return; }
+  const { data: s } = await db.auth.getSession();
+  if (s.session) await onSignedIn(s.session.user); else showLogin();
+  if (nfcSlot) {
+    await logDose(nfcSlot, "nfc"); // saved locally now; sent as soon as you're signed in
+    if (!user) $("loginMsg").textContent = slotLabel(nfcSlot) + " dose saved on this device. Sign in to sync it.";
+  }
+  window.addEventListener("online", sync);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });
+})();
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
