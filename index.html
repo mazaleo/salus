@@ -39,6 +39,24 @@
   .toast { position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:var(--text); color:var(--bg);
            padding:12px 16px; border-radius:12px; display:none; gap:14px; align-items:center; box-shadow:0 4px 20px rgba(0,0,0,.2); white-space:nowrap; }
   .toast.show { display:flex; }
+  .sheet-bg { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:flex-end; justify-content:center; z-index:10; }
+  .sheet-bg.show { display:flex; }
+  .sheet { background:var(--card); color:var(--text); width:100%; max-width:560px; border-radius:18px 18px 0 0; padding:20px 16px calc(20px + env(safe-area-inset-bottom)); }
+  .sheet h3 { margin:0 0 4px; font-size:20px; }
+  .sheet ul { margin:8px 0 12px; padding-left:20px; }
+  .sheet .q { font-weight:600; margin:14px 0 8px; }
+  .big { flex:1; padding:12px; font-size:16px; }
+  .slot { padding:10px 0; border-top:1px solid var(--line); }
+  .slot:first-child { border-top:0; padding-top:0; }
+  .slot-h { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .when { color:var(--muted); font-size:13px; }
+  .kind { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:8px 0 2px; }
+  .item { display:flex; justify-content:space-between; gap:8px; font-size:15px; padding:2px 0; }
+  .item.skip { color:var(--muted); text-decoration:line-through; }
+  .tag { font-size:11px; border:1px solid var(--line); border-radius:6px; padding:0 5px; margin-left:6px; color:var(--muted); white-space:nowrap; }
+  .tag.med { border-color:var(--accent); color:var(--accent); }
+  .tag.no { border-color:var(--warn); color:var(--warn); }
+  .dose small { display:block; color:var(--accent); font-size:13px; margin-top:2px; }
   .toast button { background:none; border:0; color:var(--bg); font:inherit; font-weight:700; text-decoration:underline; cursor:pointer; }
   textarea { width:100%; min-height:200px; font:14px/1.4 ui-monospace, Menlo, monospace; border:1px solid var(--line); border-radius:10px; padding:10px; background:var(--card); color:var(--text); }
   .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; align-items:center; }
@@ -70,12 +88,6 @@
 
     <h2>Current routine</h2>
     <div class="card" id="routine"></div>
-    <div class="actions"><button class="link" id="editBtn">Edit routine</button></div>
-    <div id="editor" hidden>
-      <p class="muted">One supplement per line: <code>Name | amount | slots</code>. Slots: morning, midday, catchup, evening.</p>
-      <textarea id="routineText"></textarea>
-      <div class="actions"><button class="small" id="saveRoutine">Save</button><button class="small" id="cancelRoutine">Cancel</button></div>
-    </div>
 
     <h2>Recent log</h2>
     <div class="card" id="history"></div>
@@ -89,23 +101,54 @@
     </div>
   </main>
 
+  <div class="sheet-bg" id="sheet"><div class="sheet">
+    <h3 id="sheetTitle"></h3><div class="muted" id="sheetSub"></div>
+    <ul id="sheetList"></ul>
+    <div id="sheetAsk"></div>
+    <div class="actions"><button class="small" id="sheetUndo">Undo</button><button class="small" id="sheetClose" style="margin-left:auto">Done</button></div>
+  </div></div>
   <div class="toast" id="toast"><span id="toastMsg"></span><button id="undoBtn">Undo</button></div>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 <script>
 const SLOTS = [
-  { id:"morning", label:"Morning" },
-  { id:"midday",  label:"Midday" },
-  { id:"catchup", label:"Catch-up evening" },
-  { id:"evening", label:"Evening" },
+  { id:"morning", label:"Morning", when:"On waking, with a meal" },
+  { id:"midday",  label:"Midday", when:"Lunch" },
+  { id:"catchup", label:"Catch-up evening", when:"Lunch stack at dinner, if you missed lunch" },
+  { id:"evening", label:"Evening", when:"Upon sleep" },
 ];
-// Placeholder routine (a guess): replace it with yours via "Edit routine".
-const DEFAULT_ROUTINE = [
-  { name:"Vitamin D3", amount:"2000 IU", slots:["morning"] },
-  { name:"Omega-3", amount:"1 capsule", slots:["midday"] },
-  { name:"Magnesium", amount:"200 mg", slots:["evening","catchup"] },
-];
+// Your routine. type: "med" or "supp". noEvening: don't take it at dinner if lunch was missed.
+// optional: an extra the app asks about after you log that dose.
+const ROUTINE = {
+  morning: [
+    { name:"Famotidine 20 mg", qty:"1 pill", type:"med" },
+    { name:"Rhodiola + Saffron (PiLeJe)", qty:"2", type:"supp", note:"with meal" },
+    // Later, switch to the separate ones:
+    // { name:"Saffron Extract (Affron®)", qty:"1", type:"supp", note:"with meal" },
+    // { name:"Rhodiola Extract 500 mg", qty:"1", type:"supp", note:"with meal" },
+  ],
+  midday: [
+    { name:"Magnesium Albion Lys Glyc", qty:"1", type:"supp" },
+    { name:"B1 Benfotiamine + ALA", qty:"2", type:"supp", note:"with meal", noEvening:true },
+    { name:"Vitamin D3 5,000 IU + K2 MK-7", qty:"1", type:"supp", note:"with meal", noEvening:true },
+    { name:"Pumpkin Seed Oil", qty:"1", type:"supp", note:"with meal" },
+    { name:"B Complex MF", qty:"1", type:"supp", note:"with meal", noEvening:true },
+    { name:"Liposomal Vitamin C", qty:"1", type:"supp", note:"with meal" },
+    { name:"Quercetin", qty:"1", type:"supp", note:"with meal" },
+    { name:"Omega 800", qty:"1", type:"supp", note:"with meal" },
+  ],
+  evening: [
+    { name:"Fexofenadine 180 mg", qty:"1 pill", type:"med" },
+    { name:"Famotidine 20 mg", qty:"1 pill", type:"med" },
+    { name:"L-Theanine AlphaWave®", qty:"1", type:"supp" },
+    { name:"Magnesium Albion Lys Glyc", qty:"2", type:"supp" },
+    { name:"L-Glutamine powder", qty:"3", type:"supp", note:"empty stomach", optional:"glutamine" },
+  ],
+};
+// Catch-up evening = the lunch stack minus what shouldn't be taken in the evening
+ROUTINE.catchup = ROUTINE.midday.map(i => Object.assign({}, i, { skip: !!i.noEvening }));
+const stackFor = slot => (ROUTINE[slot] || []).filter(i => !i.skip && !i.optional);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 const dayKey = d => { const x = new Date(d); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
@@ -172,90 +215,104 @@ async function sync() {
     if (!error) { data.pending = []; saveCache(); }
   }
   // 2. Fetch the latest 60 doses and the routine
-  const [doses, routine] = await Promise.all([
-    db.from("doses").select("id, slot, taken_at, source").order("taken_at", { ascending: false }).limit(60),
-    db.from("routines").select("items").maybeSingle(),
-  ]);
-  if (doses.error || routine.error) { status("Offline: showing your saved copy. New doses will sync later."); render(); return; }
+  const doses = await db.from("doses").select("id, slot, taken_at, source").order("taken_at", { ascending: false }).limit(80);
+  if (doses.error) { status("Offline: showing your saved copy. New doses will sync later."); render(); return; }
   status("");
   data.log = doses.data.map(r => ({ id: r.id, slot: r.slot, t: Date.parse(r.taken_at), source: r.source })).reverse();
-  data.routine = routine.data ? routine.data.items : null;
   saveCache(); render();
 }
 
 const newId = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
 
-function todays(slot) { const k = dayKey(Date.now()); return allDoses().filter(e => e.slot === slot && dayKey(e.t) === k); }
+const isExtra = e => String(e.source || "").startsWith("extra:");
+function todays(slot) { const k = dayKey(Date.now()); return allDoses().filter(e => e.slot === slot && !isExtra(e) && dayKey(e.t) === k); }
+function todaysExtra(slot, name) { const k = dayKey(Date.now()); return allDoses().filter(e => e.slot === slot && e.source === "extra:" + name && dayKey(e.t) === k); }
 function allDoses() { return data.log.concat(data.pending).sort((a, b) => a.t - b.t); }
 
-let undoTimer, lastEntry;
+let undoTimer, lastEntry, sheetEntries = [];
+function addEntry(slot, source) {
+  const e = { id: newId(), slot, t: Date.now(), source };
+  data.pending.push(e); saveCache(); render(); return e;
+}
+async function removeEntries(list) {
+  const ids = list.map(e => e.id);
+  data.pending = data.pending.filter(p => !ids.includes(p.id));
+  data.log = data.log.filter(p => !ids.includes(p.id));
+  saveCache(); render();
+  if (db && user) await db.from("doses").delete().in("id", ids);
+}
 async function logDose(slot, source) {
   if (!SLOTS.some(s => s.id === slot)) return;
-  lastEntry = { id: newId(), slot, t: Date.now(), source };
-  data.pending.push(lastEntry); saveCache(); render();
-  const again = todays(slot).length > 1 ? " (again today)" : "";
-  $("toastMsg").textContent = slotLabel(slot) + " dose logged" + again;
-  $("toast").classList.add("show");
-  clearTimeout(undoTimer); undoTimer = setTimeout(() => $("toast").classList.remove("show"), 6000);
+  const again = todays(slot).length > 0;
+  lastEntry = addEntry(slot, source);
+  if (slot === "evening" || slot === "catchup") showSheet(slot, lastEntry, again);
+  else {
+    $("toastMsg").textContent = slotLabel(slot) + " dose logged" + (again ? " (again today)" : "");
+    $("toast").classList.add("show");
+    clearTimeout(undoTimer); undoTimer = setTimeout(() => $("toast").classList.remove("show"), 6000);
+  }
   await sync();
 }
 $("undoBtn").onclick = async () => {
-  const e = lastEntry; if (!e) return;
+  if (!lastEntry) return;
   $("toast").classList.remove("show");
-  data.pending = data.pending.filter(p => p.id !== e.id);
-  data.log = data.log.filter(p => p.id !== e.id);
-  saveCache(); render();
-  if (db && user) await db.from("doses").delete().eq("id", e.id);
+  await removeEntries([lastEntry]);
 };
+
+// Confirmation sheet after an evening or catch-up log
+function showSheet(slot, entry, again) {
+  sheetEntries = [entry];
+  $("sheetTitle").textContent = "✓ " + slotLabel(slot) + " stack logged" + (again ? " (again today)" : "");
+  $("sheetSub").textContent = time(entry.t) + (entry.source === "nfc" ? " · from NFC sticker" : "");
+  const skipped = (ROUTINE[slot] || []).filter(i => i.skip);
+  $("sheetList").innerHTML = stackFor(slot).map(i => `<li>${esc(i.name)} × ${esc(i.qty)}${i.type === "med" ? ' <span class="tag med">med</span>' : ""}</li>`).join("")
+    + skipped.map(i => `<li class="muted"><s>${esc(i.name)}</s> <span class="tag no">not at dinner</span></li>`).join("");
+  const opt = (ROUTINE[slot] || []).find(i => i.optional);
+  if (opt && !todaysExtra(slot, opt.optional).length) {
+    $("sheetAsk").innerHTML = `<p class="q">Did you also take ${esc(opt.name)} (×${esc(opt.qty)}${opt.note ? ", " + esc(opt.note) : ""})?</p>
+      <div class="actions"><button class="primary big" id="optYes">Yes</button><button class="small big" id="optNo">No</button></div>`;
+    $("optYes").onclick = async () => { sheetEntries.push(addEntry(slot, "extra:" + opt.optional)); $("sheetAsk").innerHTML = `<p class="q">✓ ${esc(opt.name)} logged too</p>`; await sync(); };
+    $("optNo").onclick = () => { $("sheetAsk").innerHTML = `<p class="muted">OK, not logged.</p>`; };
+  } else $("sheetAsk").innerHTML = "";
+  $("sheet").classList.add("show");
+}
+$("sheetClose").onclick = () => $("sheet").classList.remove("show");
+$("sheetUndo").onclick = async () => { $("sheet").classList.remove("show"); await removeEntries(sheetEntries); };
 
 // ---- Screen ----
 function render() {
   $("today").textContent = new Date().toLocaleDateString([], { weekday:"long", day:"numeric", month:"long" });
   $("doses").innerHTML = SLOTS.map(s => {
-    const t = todays(s.id);
+    const t = todays(s.id), opt = (ROUTINE[s.id] || []).find(i => i.optional);
+    const extra = opt && todaysExtra(s.id, opt.optional).length ? `<small>+ ${esc(opt.name)}</small>` : "";
     return `<button class="dose ${t.length ? "taken" : ""}" data-slot="${s.id}">
-      <b>${s.label}</b><span>${t.length ? "Taken " + time(t[t.length-1].t) : "Tap to log"}</span></button>`;
+      <b>${s.label}</b><span>${t.length ? "Taken " + time(t[t.length-1].t) : "Tap to log"}</span>${extra}</button>`;
   }).join("");
   document.querySelectorAll(".dose").forEach(b => b.onclick = () => logDose(b.dataset.slot, "app"));
 
-  const routine = data.routine || DEFAULT_ROUTINE;
-  $("routine").innerHTML = (data.routine ? "" : `<p class="muted">Example routine. Tap “Edit routine” to put in yours.</p>`) + (SLOTS.map(s => {
-    const items = routine.filter(r => r.slots.includes(s.id));
-    if (!items.length) return "";
-    return `<div class="row"><b>${s.label}</b><span class="muted" style="text-align:right">${items.map(r => esc(r.name) + (r.amount ? " · " + esc(r.amount) : "")).join("<br>")}</span></div>`;
-  }).join("") || `<span class="muted">No supplements yet.</span>`);
+  const item = i => `<div class="item ${i.skip ? "skip" : ""}"><span>${esc(i.name)}${i.type === "med" ? '<span class="tag med">med</span>' : ""}${i.note ? `<span class="tag">${esc(i.note)}</span>` : ""}${i.optional ? '<span class="tag">optional</span>' : ""}${i.noEvening && !i.skip ? '<span class="tag no">not at dinner</span>' : ""}</span><span class="muted">×${esc(i.qty)}</span></div>`;
+  $("routine").innerHTML = SLOTS.map(s => {
+    const list = ROUTINE[s.id] || [], meds = list.filter(i => i.type === "med"), supps = list.filter(i => i.type !== "med");
+    return `<div class="slot"><div class="slot-h"><b>${s.label}</b><span class="when">${esc(s.when)}</span></div>
+      ${meds.length ? `<div class="kind">Meds</div>${meds.map(item).join("")}` : ""}
+      ${supps.length ? `<div class="kind">Supplements</div>${supps.map(item).join("")}` : ""}
+      ${s.id === "catchup" ? `<p class="muted" style="margin:6px 0 0">B1, D3 and B Complex are left out at dinner.</p>` : ""}</div>`;
+  }).join("");
 
   const recent = allDoses().slice(-15).reverse();
   $("history").innerHTML = recent.length ? recent.map(e =>
-    `<div class="row"><span>${slotLabel(e.slot)}</span><span class="muted">${new Date(e.t).toLocaleDateString([], { day:"numeric", month:"short" })} ${time(e.t)}${e.source === "nfc" ? " · NFC" : ""}${data.pending.includes(e) ? " · not synced yet" : ""}</span></div>`
+    `<div class="row"><span>${isExtra(e) ? "↳ " + esc(e.source.slice(6)) : slotLabel(e.slot)}</span><span class="muted">${new Date(e.t).toLocaleDateString([], { day:"numeric", month:"short" })} ${time(e.t)}${e.source === "nfc" ? " · NFC" : ""}${data.pending.includes(e) ? " · not synced yet" : ""}</span></div>`
   ).join("") : `<span class="muted">Nothing logged yet.</span>`;
 
   const base = location.origin + location.pathname;
   $("links").innerHTML = SLOTS.map(s => `<div class="row"><span>${s.label}</span><code>${esc(base)}?log=${s.id}</code></div>`).join("");
 }
 
-// ---- Routine editor ----
-$("editBtn").onclick = () => {
-  $("routineText").value = (data.routine || DEFAULT_ROUTINE).map(r => [r.name, r.amount, r.slots.join(", ")].join(" | ")).join("\n");
-  $("editor").hidden = false;
-};
-$("cancelRoutine").onclick = () => $("editor").hidden = true;
-$("saveRoutine").onclick = async () => {
-  data.routine = $("routineText").value.split("\n").map(l => l.split("|").map(x => x.trim())).filter(p => p[0])
-    .map(([name, amount = "", slots = ""]) => ({ name, amount,
-      slots: slots.toLowerCase().split(/[,\s]+/).map(x => x.replace("catch-up", "catchup")).filter(x => SLOTS.some(s => s.id === x)) }));
-  saveCache(); $("editor").hidden = true; render();
-  if (db && user) {
-    const { error } = await db.from("routines").upsert({ user_id: user.id, items: data.routine, updated_at: new Date().toISOString() });
-    if (error) status("Couldn't save the routine online: " + error.message);
-  }
-};
-
 // ---- Download everything as a file ----
 $("exportBtn").onclick = async () => {
   let rows = allDoses();
   if (db && user) { const r = await db.from("doses").select("slot, taken_at, source").order("taken_at"); if (!r.error) rows = r.data; }
-  const blob = new Blob([JSON.stringify({ routine: data.routine, doses: rows }, null, 2)], { type:"application/json" });
+  const blob = new Blob([JSON.stringify({ routine: ROUTINE, doses: rows }, null, 2)], { type:"application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
   a.download = "supplements-" + dayKey(Date.now()) + ".json"; a.click();
 };
