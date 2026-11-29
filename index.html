@@ -31,21 +31,30 @@
 
   /* header */
   .head { display:flex; align-items:center; gap:12px; margin:10px 0 18px; }
-  .hero { display:flex; align-items:center; gap:14px; margin:8px 0 4px; }
-  .emblem { width:58px; height:58px; border-radius:50%; flex:none; box-shadow:0 0 0 2px var(--bg), 0 0 0 3.5px var(--ink); }
+  .hero { display:flex; align-items:center; gap:14px; margin:6px 0 0; }
+  .emblem { width:52px; height:52px; border-radius:50%; flex:none; box-shadow:0 0 0 2px var(--bg), 0 0 0 3.5px var(--ink); }
   .hero .hd { flex:1; min-width:0; }
-  .datenav { display:flex; align-items:center; gap:2px; margin-left:-8px; }
-  .datenav span { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); font-weight:600; opacity:.8; }
-  .datenav button { background:none; border:0; color:var(--ink); font-size:22px; line-height:1; padding:2px 8px; font-family:var(--serif); }
-  .datenav button:disabled { opacity:.2; }
+  .hero h1 { font-size:30px; line-height:1.1; }
+  .hero .date { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); opacity:.65; font-weight:600; margin-top:3px; }
+  .week { display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; margin:16px 0 0; touch-action:pan-y; }
+  .wd { background:none; border:0; border-radius:14px; padding:7px 0 6px; display:flex; flex-direction:column; align-items:center; gap:1px; color:var(--text); }
+  .wd small { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .wd b { font-family:var(--serif); font-size:19px; font-weight:600; line-height:1.2; }
+  .wd .ws { width:10px; height:10px; color:var(--star); }
+  .wd .ws.some { color:var(--gold); opacity:.45; }
+  .wd .ws.all { color:var(--gold); }
+  .wd.sel { background:var(--ink); color:var(--bg); }
+  .wd.sel small { color:var(--bg); opacity:.75; }
+  .wd.sel .ws { color:var(--bg); opacity:.45; } .wd.sel .ws.some { color:var(--gold); opacity:.75; } .wd.sel .ws.all { color:var(--gold); opacity:1; }
   .pastday { margin:8px 0 0; padding:8px 12px; border-radius:12px; background:var(--soft); color:var(--ink); font-size:14px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  .quote { margin:16px 0 16px; text-align:center; }
+  .quote { margin:14px 0 14px; text-align:center; }
   .quote .rule { display:flex; align-items:center; gap:10px; color:var(--gold); }
-  .quote .rule::before, .quote .rule::after { content:""; flex:1; height:1px; background:var(--line); }
-  .quote .rule svg { width:12px; height:12px; }
-  .quote blockquote { margin:10px 6px 2px; font-family:var(--serif); font-style:italic; font-size:17px; line-height:1.35; color:var(--ink); }
-  .quote .tr { font-size:14px; color:var(--muted); font-family:var(--serif); font-style:italic; }
-  .quote figcaption { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:6px 0 10px; }
+  .quote .rule::before, .quote .rule::after { content:""; flex:1; height:1px; background:var(--star); }
+  .quote .rule svg { width:11px; height:11px; }
+  .quote blockquote { margin:7px 8px 0; font-family:var(--serif); font-style:italic; font-size:15.5px; line-height:1.35; color:var(--ink); }
+  .quote .tr { font-size:13.5px; color:var(--muted); font-family:var(--serif); font-style:italic; margin-top:1px; }
+  .quote figcaption { font-size:11.5px; color:var(--muted); margin:4px 0 7px; font-family:var(--serif); }
+  .quote figcaption i { opacity:.85; }
 
   /* today */
   .progress { display:flex; align-items:center; gap:10px; margin:0 0 14px; color:var(--muted); font-size:14px; }
@@ -53,21 +62,24 @@
   .star { width:17px; height:17px; color:var(--star); }
   .star.on { color:var(--gold); }
   .slots { display:grid; gap:10px; }
-  .dose { display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:var(--card); border:1px solid var(--line);
-          border-radius:16px; padding:14px 16px; transition:transform .12s ease, background .2s; }
+  .dose { position:relative; display:flex; align-items:center; gap:16px; width:100%; text-align:left; background:var(--card); border:1px solid var(--line);
+          border-radius:20px; padding:14px 16px 14px 14px; transition:transform .12s ease, background .25s; overflow:hidden; }
   .dose:active { transform:scale(.98); }
-  .dose .ic { --cut:var(--ink); width:42px; height:42px; flex:none; display:grid; place-items:center; border-radius:50%; background:var(--ink); color:var(--bg); }
-  .dose .ic svg { width:26px; height:26px; }
+  .dose .ic { --cut:var(--ink); width:52px; height:52px; flex:none; display:grid; place-items:center; border-radius:50%; background:var(--ink); color:var(--bg); }
+  .dose .ic svg { width:34px; height:34px; }
   .dose .t { flex:1; min-width:0; }
-  .dose b { display:block; font-size:17px; font-weight:600; }
-  .dose .s { color:var(--muted); font-size:14px; }
-  .dose .go { font-size:14px; color:var(--ink); font-weight:600; white-space:nowrap; }
+  .dose b { display:block; font-family:var(--serif); font-size:22px; font-weight:600; color:var(--ink); line-height:1.15; }
+  .dose .s { color:var(--muted); font-size:13.5px; }
+  .dose .mark { width:28px; height:28px; flex:none; color:var(--star); transition:color .3s, transform .3s; }
   .dose.taken { background:var(--done); border-color:var(--done); color:var(--done-text); }
-  .dose.taken .s, .dose.taken .go { color:var(--done-text); opacity:.85; }
+  .dose.taken b { color:var(--done-text); }
+  .dose.taken .s { color:var(--done-text); opacity:.8; }
   .dose.taken .ic { --cut:var(--gold); background:var(--gold); color:#262c64; }
-  .dose.taken .go { color:var(--gold); opacity:1; font-size:18px; }
-  .dose.small { padding:10px 16px; border-style:dashed; background:transparent; }
-  .dose.small b { font-size:15px; }
+  .dose.taken .mark { color:var(--gold); transform:rotate(12deg) scale(1.08); }
+  .dose.small { padding:10px 16px 10px 14px; border-style:dashed; background:transparent; }
+  .dose.small .ic { width:40px; height:40px; } .dose.small .ic svg { width:26px; height:26px; }
+  .dose.small b { font-size:18px; }
+  .dose.small .mark { width:22px; height:22px; }
   .rest { text-align:center; margin:22px 0 4px; color:var(--muted); font-family:var(--serif); font-style:italic; }
   .rest img { width:64px; height:64px; border-radius:16px; display:block; margin:0 auto 8px; opacity:.95; }
 
@@ -88,12 +100,19 @@
   .tag { font-size:11px; border:1px solid var(--line); border-radius:6px; padding:0 5px; margin-left:6px; color:var(--muted); white-space:nowrap; vertical-align:1px; }
   .tag.med { border-color:var(--ink); color:var(--ink); }
   .tag.no { border-color:var(--warn); color:var(--warn); }
-  .more { display:none; margin:0 0 12px; padding:10px 12px; background:var(--soft); border-radius:12px; font-size:14px; }
+  .more { display:none; margin:0 0 12px; padding:12px 14px; background:var(--soft); border-radius:14px; font-size:14.5px; }
+  .more .fn { font-family:var(--serif); font-size:16.5px; font-weight:600; color:var(--ink); line-height:1.3; }
+  .more .br { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-top:3px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 2px; }
+  .chip { font-size:12.5px; padding:3px 10px; border-radius:999px; background:var(--card); color:var(--ink); border:1px solid var(--line); white-space:nowrap; }
+  .chip.slot { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .chip.away { border-color:var(--warn); color:var(--warn); }
   .row.open .more { display:block; }
   .more dl { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:0; }
   .more dt { color:var(--muted); }
   .more dd { margin:0; }
-  .more .why { margin:10px 0 0; line-height:1.5; }
+  .more .why { margin:12px 0 0; line-height:1.55; }
+  .more .why p { margin:0 0 9px; } .more .why p:last-child { margin:0; }
   .more .why .wh { display:block; font-family:var(--serif); font-weight:600; color:var(--ink); margin-bottom:2px; }
   .note { font-size:13px; color:var(--muted); margin:6px 0 10px; }
   .sec { padding-bottom:6px; border-bottom:1px solid var(--line); }
@@ -131,8 +150,10 @@
   .login form { text-align:left; }
 
   /* tab bar */
-  .tabs { position:fixed; left:0; right:0; bottom:0; z-index:5; display:flex; justify-content:center; background:color-mix(in srgb, var(--bg) 88%, transparent);
-          backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-top:1px solid var(--line); padding:6px 8px calc(6px + env(safe-area-inset-bottom)); }
+  .tabs { position:fixed; left:0; right:0; bottom:0; z-index:5; display:flex; justify-content:center; background:var(--bg);
+          border-top:1px solid var(--line); padding:6px 8px calc(6px + env(safe-area-inset-bottom)); }
+  .tabs::before { content:""; position:absolute; left:0; right:0; bottom:100%; height:22px; pointer-events:none; background:linear-gradient(to top, var(--bg), transparent); }
+  .tabs::after { content:""; position:absolute; left:0; right:0; top:100%; height:400px; background:var(--bg); }
   .tabs div { display:flex; width:100%; max-width:560px; }
   .tab { --cut:var(--bg); flex:1; background:none; border:0; display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 0; color:var(--muted); opacity:.75; font-size:11px; font-weight:600; letter-spacing:.02em; }
   .tab svg { width:27px; height:27px; }
@@ -179,8 +200,8 @@
     <!-- TODAY -->
     <section id="tab-today">
       <header class="hero"><img class="emblem" src="icon-192.png" alt="">
-        <div class="hd"><div class="datenav"><button id="dayPrev" aria-label="Previous day">‹</button><span id="today"></span><button id="dayNext" aria-label="Next day">›</button></div>
-        <h1 id="hello">Today</h1></div></header>
+        <div class="hd"><h1 id="hello">Today</h1><div class="date" id="today"></div></div></header>
+      <div class="week" id="week"></div>
       <div class="pastday" id="pastday" hidden><span id="pastdayText"></span><button class="link" id="backToday">Back to today</button></div>
       <figure class="quote" id="quote"><div class="rule" id="quoteStar"></div><blockquote id="quoteText"></blockquote><div class="tr" id="quoteTr"></div><figcaption id="quoteBy"></figcaption><div class="rule" id="quoteStar2"></div></figure>
       <div class="progress"><div class="stars" id="stars"></div><span id="progressText"></span></div>
@@ -272,54 +293,87 @@ const ROUTINE = {
   ],
 };
 // Details shown when you tap a line. WHY_DRAFT: set to false once the whys are approved.
-const WHY_DRAFT = true;
+const WHY_DRAFT = false;
 const INFO = {
   "Famotidine": { full:"Famotidine 20 mg (H2 antihistamine)", food:"any",
-    why:"An H2 antihistamine. H2 receptors sit mainly in the stomach lining, but also on blood vessels and the heart, so blocking them eases reflux, nausea and cramping and adds to the H1 blocker's effect on flushing and hives. It barely reaches the brain, so it's non-drowsy. With an H1 blocker, it's the first-line base for MCAS." },
+    why:"An H2 antihistamine. H2 receptors sit mainly in the stomach lining, but also on blood vessels and the heart, so blocking them eases reflux, nausea and cramping and adds to the H1 blocker's effect on flushing and hives.\n\nIt barely reaches the brain, so it's non-drowsy. With an H1 blocker, it's the first-line base for MCAS." },
   "Fexofenadine": { full:"Fexofenadine 180 mg (H1 antihistamine)", food:"any",
-    why:"A second-generation H1 antihistamine that blocks histamine in the skin, nose, airways and blood vessels, which drive itching, hives, flushing and congestion. A pump at the brain's border pushes it back out, which makes it the least sedating of its class. It starts working within about an hour and lasts around 24 hours. Fruit juice (grapefruit, orange, apple) and magnesium or aluminium antacids reduce how much is absorbed, so take it with water." },
+    why:"A second-generation H1 antihistamine that blocks histamine in the skin, nose, airways and blood vessels, which drive itching, hives, flushing and congestion.\n\nA pump at the brain's border pushes it back out, which makes it the least sedating of its class. It starts working within about an hour and lasts around 24 hours.\n\nFruit juice (grapefruit, orange, apple) and magnesium or aluminium antacids reduce how much is absorbed, so take it with water." },
   "PiLeJe Rhodiola Saffron": { full:"Phytostandard Rhodiole et Safran (154 mg rhodiola + 15 mg saffron per tablet)", brand:"PiLeJe", food:"with",
-    why:"Two plant extracts for mood and stress. **Saffron:** in a meta-analysis of randomised trials, about 30 mg a day beat placebo and worked about as well as fluoxetine (an SSRI antidepressant) for mild-to-moderate depression. Most trials were small, so the real effect is likely somewhat smaller. It seems to act on serotonin and dopamine, and it's also anti-inflammatory. **Rhodiola:** an \"adaptogen\" root from cold mountain regions. Its compounds (rosavins and salidroside) soften the body's stress-hormone (cortisol) response and support cellular energy, so it's used for stress-related fatigue and burnout. In a 12-week trial against sertraline, rhodiola was less powerful but caused about half as many side effects. It's mildly stimulating, so morning only. Because both act on serotonin, don't combine with antidepressants without your doctor." },
+    why:"Two plant extracts for mood and stress.\n\n**Saffron:** in a meta-analysis of randomised trials, about 30 mg a day beat placebo and worked about as well as fluoxetine (an SSRI antidepressant) for mild-to-moderate depression. Most trials were small, so the real effect is likely somewhat smaller. It seems to act on serotonin and dopamine, and it's also anti-inflammatory.\n\n**Rhodiola:** an \"adaptogen\" root from cold mountain regions. Its compounds (rosavins and salidroside) soften the body's stress-hormone (cortisol) response and support cellular energy, so it's used for stress-related fatigue and burnout. In a 12-week trial against sertraline, rhodiola was less powerful but caused about half as many side effects. It's mildly stimulating, so morning only.\n\nBecause both act on serotonin, don't combine with antidepressants without your doctor." },
   "Magnesium": { full:"High Absorption Magnesium Lysinate Glycinate, 100% chelated (Albion® TRAACS®), 100 mg elemental", brand:"Doctor's Best", food:"any",
-    why:"More than 300 enzymes need it. For you in particular: low magnesium makes mast cells release histamine more readily (shown in animal studies). It also calms nerve signalling (it dampens glutamate's NMDA receptor and supports GABA), steadies heart rhythm and palpitations, relaxes muscles and helps sleep. It's needed to activate vitamin B1 and vitamin D, so it helps two other parts of your stack work. The Albion chelate is bound to amino acids, including glycine, which is calming in itself, so it's well absorbed and gentle on the gut. It's split across the day (300 mg in all) because the body absorbs only so much at once." },
+    why:"More than 300 enzymes need it. For you in particular: low magnesium makes mast cells release histamine more readily (shown in animal studies).\n\nIt also calms nerve signalling (it dampens glutamate's NMDA receptor and supports GABA), steadies heart rhythm and palpitations, relaxes muscles and helps sleep. It's needed to activate vitamin B1 and vitamin D, so it helps two other parts of your stack work.\n\nThe Albion chelate is bound to amino acids, including glycine, which is calming in itself, so it's well absorbed and gentle on the gut. It's split across the day (300 mg in all) because the body absorbs only so much at once." },
   "Benfotiamine + ALA": { full:"Benfotiamine + Alpha Lipoic Acid (150 mg + 300 mg per capsule)", brand:"California Gold Nutrition", food:"with",
-    why:"Vitamin B1 is the spark plug of the mitochondria: in its active form (TPP), it runs the enzymes that turn glucose into energy (ATP). Nerves and gut muscle use a lot of energy. Benfotiamine is a fat-soluble form of B1 that raises blood levels up to about 5 times more than ordinary B1. A 2026 study in Gut of 268,606 people found that genes for transporting and activating B1 are linked to how often people have a bowel movement, and that people who ate more B1 went more often. It looked at genes and diet, not supplements, but it points to B1 playing a real role in gut motility. ALA (alpha-lipoic acid) is an antioxidant that works inside the mitochondria, recycles vitamins C and E and glutathione, and is used for nerve pain in diabetes." },
+    why:"Vitamin B1 is the spark plug of the mitochondria: in its active form (TPP), it runs the enzymes that turn glucose into energy (ATP). Nerves and gut muscle use a lot of energy.\n\nBenfotiamine is a fat-soluble form of B1 that raises blood levels up to about 5 times more than ordinary B1.\n\nA 2026 study in Gut of 268,606 people found that genes for transporting and activating B1 are linked to how often people have a bowel movement, and that people who ate more B1 went more often. It looked at genes and diet, not supplements, but it points to B1 playing a real role in gut motility.\n\nALA (alpha-lipoic acid) is an antioxidant that works inside the mitochondria, recycles vitamins C and E and glutathione, and is used for nerve pain in diabetes." },
   "Vitamin D3 + K2": { full:"Vitamin D3 + K2 as MK-7 (5,000 IU + 120 mcg per capsule)", brand:"California Gold Nutrition", food:"with",
-    why:"D3 (cholecalciferol) is the form your skin makes, and it raises blood levels better than D2. Mast cells carry vitamin D receptors and need vitamin D to stay stable, and a lack of it has been linked to more reactive mast cells. It also regulates the immune system and protects bone density, which matters with hypermobility. High-dose D increases how much calcium you absorb. K2 switches on the proteins that put calcium into bone and keep it out of arteries. The MK-7 form stays in the blood for about 3 days (MK-4 lasts a few hours), so one daily capsule keeps it working. Both are fat-soluble, so take them with a meal." },
+    why:"D3 (cholecalciferol) is the form your skin makes, and it raises blood levels better than D2.\n\nMast cells carry vitamin D receptors and need vitamin D to stay stable, and a lack of it has been linked to more reactive mast cells. It also regulates the immune system and protects bone density, which matters with hypermobility.\n\nHigh-dose D increases how much calcium you absorb. K2 switches on the proteins that put calcium into bone and keep it out of arteries. The MK-7 form stays in the blood for about 3 days (MK-4 lasts a few hours), so one daily capsule keeps it working. Both are fat-soluble, so take them with a meal." },
   "Pumpkin Seed Oil": { full:"Pumpkin Seed Oil 1,000 mg", brand:"Vitamatic", food:"with",
-    why:"It's rich in plant sterols (such as beta-sitosterol) that block 5-alpha-reductase, the enzyme that turns testosterone into DHT, the hormone that shrinks hair follicles. In a 24-week randomised trial, 400 mg a day increased hair count by 40%, compared with 10% on placebo. A 2021 trial in women with pattern thinning also found that pumpkin seed oil on the scalp improved hair density. Your dose is above the trial dose. It works on the DHT side of thinning, while telogen effluvium recovers as its trigger settles, which the rest of your stack supports." },
+    why:"It's rich in plant sterols (such as beta-sitosterol) that block 5-alpha-reductase, the enzyme that turns testosterone into DHT, the hormone that shrinks hair follicles.\n\nIn a 24-week randomised trial, 400 mg a day increased hair count by 40%, compared with 10% on placebo. A 2021 trial in women with pattern thinning also found that pumpkin seed oil on the scalp improved hair density. Your dose is above the trial dose.\n\nIt works on the DHT side of thinning, while telogen effluvium recovers as its trigger settles, which the rest of your stack supports." },
   "B Complex": { full:"B Complex MF (methyl-free): all 8 B vitamins", brand:"Seeking Health", food:"with",
-    why:"All 8 B vitamins, mostly in ready-to-use forms. **B1** turns carbohydrates into energy. **B2** (R5P) and **B6** (P5P) are the active forms, so your body doesn't have to convert them; B6 is needed to make serotonin, GABA and dopamine, and for the enzymes that break down histamine. **B3** makes NAD, the energy carrier in every cell. **B5** builds coenzyme A, used to make energy and stress hormones. **Biotin** supports hair, skin and nails. **Folate** (folinic acid) and **B12** (adenosyl- and hydroxocobalamin) support nerves and red blood cells, and keep the methylation cycle running, which the enzyme HNMT needs to break down histamine inside cells. These non-methylated forms let your body methylate at its own pace: some people with MCAS get anxiety, insomnia or flushing from methylated folate and B12 (from clinical experience rather than trials). Take it at least 5 hours before bed, because it's energising." },
+    why:"All 8 B vitamins, mostly in ready-to-use forms.\n\n**B1** turns carbohydrates into energy. **B2** (R5P) and **B6** (P5P) are the active forms, so your body doesn't have to convert them; B6 is needed to make serotonin, GABA and dopamine, and for the enzymes that break down histamine. **B3** makes NAD, the energy carrier in every cell. **B5** builds coenzyme A, used to make energy and stress hormones. **Biotin** supports hair, skin and nails.\n\n**Folate** (folinic acid) and **B12** (adenosyl- and hydroxocobalamin) support nerves and red blood cells, and keep the methylation cycle running, which the enzyme HNMT needs to break down histamine inside cells.\n\nThese non-methylated forms let your body methylate at its own pace: some people with MCAS get anxiety, insomnia or flushing from methylated folate and B12 (from clinical experience rather than trials). Take it at least 5 hours before bed, because it's energising." },
   "Vitamin C": { full:"Liposomal Vitamin C 750 mg", brand:"Nutricost", food:"with",
-    why:"Low vitamin C goes with higher blood histamine, and vitamin C helps break histamine down directly: in a trial, 2 g a day lowered blood histamine by about 38%. It's an essential cofactor for the enzymes that build and cross-link collagen, which makes it relevant for hypermobility (joints, skin, blood vessels, healing). It's also an antioxidant, and the ALA in your B1 capsule recycles it. The liposomal form is wrapped in tiny fat bubbles, so it's better absorbed and gentler on the stomach. Your plan: 1,500 mg during flares." },
+    why:"Low vitamin C goes with higher blood histamine, and vitamin C helps break histamine down directly: in a trial, 2 g a day lowered blood histamine by about 38%.\n\nIt's an essential cofactor for the enzymes that build and cross-link collagen, which makes it relevant for hypermobility (joints, skin, blood vessels, healing). It's also an antioxidant, and the ALA in your B1 capsule recycles it.\n\nThe liposomal form is wrapped in tiny fat bubbles, so it's better absorbed and gentler on the stomach. Your plan: 1,500 mg during flares." },
   "Quercetin": { full:"Quercetin Phytosome (Quercefit®) 250 mg", brand:"California Gold Nutrition", food:"with",
-    why:"A flavonoid (a plant pigment) found in capers, onions, apples and kale. Yours comes from the flower buds of the Japanese pagoda tree (Sophora japonica), not from quince, though quince does contain a little. It steadies mast cells and blocks the calcium signal that tells them to release histamine, tryptase and inflammatory cytokines. In lab studies on human mast cells, it worked better than cromolyn, a prescription mast-cell stabiliser. Plain quercetin is poorly absorbed; Quercefit is bound to sunflower lecithin, which the manufacturer's study found up to 20 times better absorbed. Human trials are still small, mostly in allergy." },
+    why:"A flavonoid (a plant pigment) found in capers, onions, apples and kale. Yours comes from the flower buds of the Japanese pagoda tree (Sophora japonica), not from quince, though quince does contain a little.\n\nIt steadies mast cells and blocks the calcium signal that tells them to release histamine, tryptase and inflammatory cytokines. In lab studies on human mast cells, it worked better than cromolyn, a prescription mast-cell stabiliser.\n\nPlain quercetin is poorly absorbed; Quercefit is bound to sunflower lecithin, which the manufacturer's study found up to 20 times better absorbed. Human trials are still small, mostly in allergy." },
   "Omega 800": { full:"Omega 800 fish oil, kd-pur® triglyceride form (480 mg EPA + 320 mg DHA)", brand:"California Gold Nutrition", food:"with",
-    why:"EPA and DHA replace some of the arachidonic acid in cell membranes, including in mast cells. Arachidonic acid is the raw material for prostaglandin D2 and leukotrienes, some of the most inflammatory substances mast cells release, so less of it means milder reactions. The body also turns EPA and DHA into \"resolvins\", molecules that actively switch inflammation off. Omega-3s modestly raise heart rate variability, a marker of autonomic balance, and support a steady heart rhythm. The kd-pur triglyceride form, purified in Germany, is better absorbed than the cheaper ethyl-ester form and very low in oxidation and contaminants. 1 softgel is maintenance; 2 is the therapeutic dose." },
+    why:"EPA and DHA replace some of the arachidonic acid in cell membranes, including in mast cells. Arachidonic acid is the raw material for prostaglandin D2 and leukotrienes, some of the most inflammatory substances mast cells release, so less of it means milder reactions.\n\nThe body also turns EPA and DHA into \"resolvins\", molecules that actively switch inflammation off. Omega-3s modestly raise heart rate variability, a marker of autonomic balance, and support a steady heart rhythm.\n\nThe kd-pur triglyceride form, purified in Germany, is better absorbed than the cheaper ethyl-ester form and very low in oxidation and contaminants. 1 softgel is maintenance; 2 is the therapeutic dose." },
   "L-Theanine": { full:"L-Theanine, AlphaWave® 200 mg", brand:"California Gold Nutrition", food:"any",
-    why:"An amino acid from tea leaves that reaches the brain within 30 to 60 minutes. Its shape resembles glutamate, the brain's main \"go\" signal, so it gently damps glutamate activity while raising GABA, serotonin and dopamine: calm without sedation. It increases alpha brain waves (the relaxed but awake state) and lowers stress-driven heart rate and fight-or-flight activity. In a randomised trial, 200 mg a day for 4 weeks improved sleep quality and stress symptoms. AlphaWave is a patented form tested in its own clinical studies. It pairs with magnesium glycinate because they reach calm by two different routes." },
+    why:"An amino acid from tea leaves that reaches the brain within 30 to 60 minutes.\n\nIts shape resembles glutamate, the brain's main \"go\" signal, so it gently damps glutamate activity while raising GABA, serotonin and dopamine: calm without sedation. It increases alpha brain waves (the relaxed but awake state) and lowers stress-driven heart rate and fight-or-flight activity.\n\nIn a randomised trial, 200 mg a day for 4 weeks improved sleep quality and stress symptoms. AlphaWave is a patented form tested in its own clinical studies. It pairs with magnesium glycinate because they reach calm by two different routes." },
   "L-Glutamine": { full:"L-Glutamine powder, unflavoured (5 g per scoop, 15 g in all)", brand:"Bulk", food:"away",
-    why:"The most abundant amino acid in the body and the preferred fuel of the cells lining the gut, which renew every few days. It helps keep the \"tight junctions\" between those cells sealed, so fewer food particles and microbes cross the gut wall and set off mast cells. In a randomised trial in Gut, 15 g a day (your dose) for 8 weeks improved symptoms in about 80% of people with post-infection IBS, compared with about 6% on placebo, and brought gut permeability back to normal." },
+    why:"The most abundant amino acid in the body and the preferred fuel of the cells lining the gut, which renew every few days.\n\nIt helps keep the \"tight junctions\" between those cells sealed, so fewer food particles and microbes cross the gut wall and set off mast cells.\n\nIn a randomised trial in Gut, 15 g a day (your dose) for 8 weeks improved symptoms in about 80% of people with post-infection IBS, compared with about 6% on placebo, and brought gut permeability back to normal." },
 };
 Object.values(ROUTINE).forEach(list => list.forEach(i => Object.assign(i, INFO[i.name] || {})));
 ROUTINE.catchup = ROUTINE.midday.map(i => Object.assign({}, i, { skip: !!i.noEvening }));
 
-// A quote a day (same quote all day, a new one tomorrow).
+// A quote a day, chosen for you (date, quote, translation, author, source). After the last date, they cycle.
 const QUOTES = [
-  ["Nulla dies sine linea.", "No day without a line.", "Pliny the Elder"],
-  ["Duos qui sequitur lepores neutrum capit.", "Who chases two hares catches neither.", "Latin proverb"],
-  ["Per aspera ad astra.", "Through hardships to the stars.", "Latin motto"],
-  ["Festina lente.", "Make haste slowly.", "Augustus"],
-  ["Dum spiro, spero.", "While I breathe, I hope.", "Latin motto"],
-  ["Gutta cavat lapidem.", "Dripping water hollows the stone.", "Ovid"],
-  ["Mens sana in corpore sano.", "A healthy mind in a healthy body.", "Juvenal"],
-  ["Non est vivere, sed valere vita est.", "Life is not just living, but being well.", "Martial"],
-  ["Vindica te tibi.", "Claim yourself for yourself.", "Seneca"],
-  ["Hodie, non cras.", "Today, not tomorrow.", "Latin saying"],
-  ["Carpe diem.", "Seize the day.", "Horace"],
-  ["", "We suffer more often in imagination than in reality.", "Seneca"],
-  ["", "Very little is needed to make a happy life.", "Marcus Aurelius"],
-  ["", "First say to yourself what you would be; and then do what you have to do.", "Epictetus"],
+  ["2026-11-30", "We are more often frightened than hurt; and we suffer more from imagination than from reality.", "", "Seneca", "Letters to Lucilius"],
+  ["2026-12-01", "Der mensh trakht, un Got lakht.", "Man plans, and God laughs.", "Traditional Yiddish proverb", ""],
+  ["2026-12-02", "Man is but a reed, the most feeble thing in nature; but he is a thinking reed.", "", "Blaise Pascal", "Pensées"],
+  ["2026-12-03", "You do not have to be good.", "", "Mary Oliver", "“Wild Geese”"],
+  ["2026-12-04", "We tell ourselves stories in order to live.", "", "Joan Didion", "“The White Album”"],
+  ["2026-12-05", "The whole world is a very narrow bridge, and the main thing is not to be afraid at all.", "", "Rabbi Nachman of Breslov", "Likutei Moharan"],
+  ["2026-12-06", "Nothing can ever happen twice.", "", "Wisława Szymborska", "“Nothing Twice”"],
+  ["2026-12-07", "The soul is dyed by the thoughts.", "", "Marcus Aurelius", "Meditations"],
+  ["2026-12-08", "I can live with doubt and uncertainty and not knowing. I think it's much more interesting to live not knowing than to have answers which might be wrong.", "", "Richard Feynman", "“The Pleasure of Finding Things Out”"],
+  ["2026-12-09", "Who is wise? One who learns from every person. Who is rich? One who rejoices in their portion.", "", "Ben Zoma", "Pirkei Avot"],
+  ["2026-12-10", "Instructions for living a life: / Pay attention. / Be astonished. / Tell about it.", "", "Mary Oliver", "“Sometimes”"],
+  ["2026-12-11", "Men are disturbed not by the things which happen, but by the opinions about the things.", "", "Epictetus", "Enchiridion"],
+  ["2026-12-12", "I think we are well advised to keep on nodding terms with the people we used to be.", "", "Joan Didion", "“On Keeping a Notebook”"],
+  ["2026-12-13", "The universe is not only queerer than we suppose, but queerer than we can suppose.", "", "J. B. S. Haldane", "Possible Worlds and Other Essays"],
+  ["2026-12-14", "Tsu fil iz umgezunt.", "Too much is unhealthy.", "Traditional Yiddish proverb", ""],
+  ["2026-12-15", "My apologies to chance for calling it necessity.", "", "Wisława Szymborska", "“Under One Small Star”"],
+  ["2026-12-16", "Hold every hour in your grasp.", "", "Seneca", "Letters to Lucilius"],
+  ["2026-12-17", "In the world to come, they will not ask me, 'Why were you not Moses?' They will ask me, 'Why were you not Zusya?'", "", "Rabbi Zusya of Hanipol", "Tales of the Hasidim"],
+  ["2026-12-18", "Those who contemplate the beauty of the earth find reserves of strength that will endure as long as life lasts.", "", "Rachel Carson", "The Sense of Wonder"],
+  ["2026-12-19", "I write entirely to find out what I'm thinking, what I'm looking at, what I see and what it means.", "", "Joan Didion", "“Why I Write”"],
+  ["2026-12-20", "Look within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.", "", "Marcus Aurelius", "Meditations"],
+  ["2026-12-21", "Look again at that dot. That's here. That's home. That's us.", "", "Carl Sagan", "Pale Blue Dot"],
+  ["2026-12-22", "It is not your duty to finish the work, but neither are you free to neglect it.", "", "Rabbi Tarfon", "Pirkei Avot"],
+  ["2026-12-23", "I prefer the absurdity of writing poems / to the absurdity of not writing poems.", "", "Wisława Szymborska", "“Possibilities”"],
+  ["2026-12-24", "You need a change of soul rather than a change of climate.", "", "Seneca", "Letters to Lucilius"],
+  ["2026-12-25", "Keep some room in your heart / for the unimaginable.", "", "Mary Oliver", "“Evidence”"],
+  ["2026-12-26", "In a place where there are no men, strive to be a man.", "(Be a mensch.)", "Hillel", "Pirkei Avot"],
+  ["2026-12-27", "The most beautiful experience we can have is the mysterious. It is the fundamental emotion which stands at the cradle of true art and true science.", "", "Albert Einstein", "“The World as I See It”"],
+  ["2026-12-28", "Character, the willingness to accept responsibility for one's own life, is the source from which self-respect springs.", "", "Joan Didion", "“On Self-Respect”"],
+  ["2026-12-29", "Time is like a river made up of the events which happen, and a violent stream.", "", "Marcus Aurelius", "Meditations"],
+  ["2026-12-30", "Az me lebt, derlebt men.", "If you live long enough, you live to see it.", "Traditional Yiddish proverb", ""],
+  ["2026-12-31", "Whatever else we might think of this world, it is astonishing.", "", "Wisława Szymborska", "“The Poet and the World”"],
+  ["2027-01-01", "It is not that we have a short space of time, but that we waste much of it.", "", "Seneca", "On the Shortness of Life"],
+  ["2027-01-02", "There is grandeur in this view of life.", "", "Charles Darwin", "On the Origin of Species"],
+  ["2027-01-03", "Tell me, what is it you plan to do / with your one wild and precious life?", "", "Mary Oliver", "“The Summer Day”"],
+  ["2027-01-04", "Whoever saves a single life, it is as if they saved an entire world.", "", "*Mishnah Sanhedrin* 4:5", ""],
+  ["2027-01-05", "No great thing comes into being all at once, any more than does a bunch of grapes or a fig.", "", "Epictetus", "Discourses"],
+  ["2027-01-06", "Life changes fast. / Life changes in the instant.", "", "Joan Didion", "The Year of Magical Thinking"],
+  ["2027-01-07", "We are a way for the Cosmos to know itself.", "", "Carl Sagan", "“The Shores of the Cosmic Ocean”"],
+  ["2027-01-08", "Where is the dwelling of God? God dwells wherever man lets him in.", "", "Rabbi Menachem Mendel of Kotzk", "Tales of the Hasidim"],
+  ["2027-01-09", "I value that little phrase 'I don't know' so highly. It's small, but it flies on mighty wings.", "", "Wisława Szymborska", "“The Poet and the World”"],
+  ["2027-01-10", "No longer talk at all about the kind of man that a good man ought to be, but be such.", "", "Marcus Aurelius", "Meditations"],
+  ["2027-01-11", "Science is not only compatible with spirituality; it is a profound source of spirituality.", "", "Carl Sagan", "The Demon-Haunted World"],
+  ["2027-01-12", "If I am not for myself, who will be for me? And if I am only for myself, what am I? And if not now, when?", "", "Hillel", "Pirkei Avot"],
+  ["2027-01-13", "When it's over, I want to say: all my life / I was a bride married to amazement.", "", "Mary Oliver", "“When Death Comes”"],
+  ["2027-01-14", "I seem to have been only like a boy playing on the sea-shore, … whilst the great ocean of truth lay all undiscovered before me.", "", "Isaac Newton", "Anecdotes"],
+  ["2027-01-15", "Az me muz, ken men.", "When you must, you can.", "Traditional Yiddish proverb", ""],
 ];
 // =============================================================
 
@@ -347,11 +401,18 @@ const ICONS = {
     <path d="M8.6 6.4h6.8M12 10.6v5.2M9.2 18.4c.8-1.3 1.7-1.9 2.8-1.9s2 .6 2.8 1.9" ${CUT}/>`),
   settings: svg(`<g transform="rotate(-40 12 12)"><circle cx="6" cy="12" r="4.4"/><rect x="9.5" y="10.9" width="12.5" height="2.2" rx=".4"/><rect x="16.6" y="12.6" width="1.9" height="3.6"/><rect x="19.8" y="12.6" width="1.7" height="2.6"/>
     <path d="${starPath(4, 6, 12, 2.4, .8)}" style="fill:var(--cut)"/></g>`),
-  // Today cards
-  morning: svg(`<path d="M6.5 16.2a5.5 5.5 0 0 1 11 0z"/>${[-165,-127,-90,-53,-15].map(a => `<path d="${ray(12, 16.2, a, 6.6, 10.4, 1.3)}"/>`).join("")}<rect x="2.5" y="17.6" width="19" height="1.8" rx=".9"/><rect x="7" y="20.6" width="10" height="1.4" rx=".7"/>`),
-  midday: svg(`<circle cx="12" cy="12" r="4.4"/>${[0,1,2,3,4,5,6].map(k => `<path d="${ray(12, 12, -90 + k * 360 / 7, 5.7, 10.6, 1.55)}"/>`).join("")}<circle cx="12" cy="12" r="2.2" ${CUT}/>`),
-  catchup: svg(`<path d="M5.8 15a6.2 6.2 0 0 1 12.4 0z"/><path d="M7.5 11.6h9M8.6 9.4h6.8" ${CUT}/><rect x="2.5" y="16.2" width="19" height="1.8" rx=".9"/><rect x="5.5" y="19.2" width="13" height="1.4" rx=".7"/><rect x="9" y="21.8" width="6" height="1.2" rx=".6"/>${[-150,-90,-30].map(a => `<path d="${ray(12, 15, a, 7.6, 10.4, 1.1)}"/>`).join("")}`),
-  evening: svg(`<path d="${crescent(11, 13, 8.2, 4.4, -3.4, 7)}"/><path d="${starPath(4, 18.4, 5, 3, .9)}"/><circle cx="20.3" cy="11" r=".95"/><circle cx="15" cy="2.4" r=".7"/>`),
+  // Today cards: little block-print faces
+  morning: svg(`<path d="M12 15.6m-5.6 0a5.6 5.6 0 0 1 11.2 0z"/>${[-160,-125,-90,-55,-20].map(a => `<path d="${ray(12, 15.6, a, 7, 10.6, 1.35)}"/>`).join("")}
+    <path d="M.5 19.5c3.2-3.6 7.6-3.8 11.5-.6 3.9-3.2 8.3-3 11.5.6V24H.5z"/>
+    <path d="M9.2 13.4q.9-.8 1.8 0M13 13.4q.9-.8 1.8 0" ${CUT} stroke-width=".9"/><path d="M4.5 22h4M15.5 22.3h4" ${CUT} stroke-width=".8"/>`),
+  midday: svg(`<circle cx="12" cy="12" r="5.6"/>${[...Array(14)].map((_, k) => `<path d="${ray(12, 12, -90 + k * 360 / 14, 6.4, k % 2 ? 9.2 : 11.6, k % 2 ? 1 : 1.45)}"/>`).join("")}
+    <circle cx="10" cy="11" r=".85" style="fill:var(--cut)"/><circle cx="14" cy="11" r=".85" style="fill:var(--cut)"/><path d="M9.6 13.4q2.4 2.2 4.8 0" ${CUT} stroke-width="1"/>`),
+  catchup: svg(`<path d="M5.2 14.6a6.8 6.8 0 0 1 13.6 0z"/><path d="M6.4 12.2h11.2M7.6 9.9h8.8M9.6 8.1h4.8" ${CUT} stroke-width=".9"/>
+    <rect x="1.5" y="15.6" width="21" height="1.7" rx=".85"/><rect x="5" y="18.6" width="14" height="1.4" rx=".7"/><rect x="8.5" y="21.2" width="7" height="1.2" rx=".6"/>
+    <path d="M2.8 6.6q1.3-1.3 2.6 0q1.3-1.3 2.6 0M16.6 3.8q1-1 2 0q1-1 2 0" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>`),
+  evening: svg(`<path d="${crescent(11, 12.6, 9, 4.6, -3.6, 7.6)}"/><path d="M5.3 12.2q1.2 1.2 2.6 0" ${CUT} stroke-width="1"/><path d="M5 15.4q1.6 1.3 3.4.4" ${CUT} stroke-width=".9"/>
+    <path d="${starPath(4, 18.6, 4.6, 3.2, .9)}"/><path d="${starPath(4, 21, 12.4, 1.6, .5)}"/><circle cx="14.6" cy="1.8" r=".7"/>
+    <path d="M15.6 9.4h2.4l-2.4 2.6h2.4M19.4 6.8h1.6l-1.6 1.8h1.6" fill="none" stroke="currentColor" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`),
 };
 document.querySelectorAll("[data-icon]").forEach(el => el.outerHTML = ICONS[el.dataset.icon]);
 ["quoteStar", "quoteStar2"].forEach(id => $id(id).innerHTML = STAR);
@@ -375,6 +436,11 @@ const viewKey = () => dayKey(viewDate());
 const SLOT_HOUR = { morning:9, midday:13, catchup:20, evening:23 };
 function stampFor(slot) { if (!offset) return Date.now(); const d = viewDate(); d.setHours(SLOT_HOUR[slot], 0, 0, 0); return d.getTime(); }
 const dayName = (off = offset) => off === 0 ? "today" : off === 1 ? "yesterday" : viewDate(off).toLocaleDateString([], { weekday:"long", day:"numeric", month:"short" });
+function quoteFor(k) {
+  const hit = QUOTES.find(q => q[0] === k); if (hit) return hit;
+  const days = Math.round((Date.parse(k) - Date.parse(QUOTES[0][0])) / 864e5);
+  return QUOTES[((days % QUOTES.length) + QUOTES.length) % QUOTES.length];
+}
 function setOffset(o) { offset = Math.max(0, Math.min(MAXBACK, o)); render(); }
 const detail = i => [i.dose, qtyText(i.qty)].filter(Boolean).map(esc).join(" · ");
 const stackFor = slot => (ROUTINE[slot] || []).filter(i => !i.skip && !i.optional);
@@ -477,7 +543,7 @@ function twinkle(el) {
   for (let i = 0; i < 6; i++) {
     const s = document.createElement("div"); s.className = "twinkle"; s.innerHTML = STAR;
     const a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 30, sz = 8 + Math.random() * 8;
-    s.style.cssText = `left:${r.left + 30}px;top:${r.top + r.height / 2 - sz / 2}px;width:${sz}px;height:${sz}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px`;
+    s.style.cssText = `left:${r.left + r.width / 2 - sz / 2}px;top:${r.top + r.height / 2 - sz / 2}px;width:${sz}px;height:${sz}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px`;
     document.body.appendChild(s); setTimeout(() => s.remove(), 1000);
   }
 }
@@ -485,7 +551,7 @@ async function logDose(slot, source) {
   if (!SLOTS.some(s => s.id === slot)) return;
   const again = todays(slot).length > 0;
   lastEntry = addEntry(slot, source);
-  twinkle(document.querySelector(`.dose[data-slot="${slot}"]`));
+  twinkle(document.querySelector(`.dose[data-slot="${slot}"] .mark`));
   if (slot === "evening" || slot === "catchup") showSheet(slot, lastEntry, again);
   else {
     $("toastMsg").textContent = "✦ " + slotLabel(slot) + " logged" + (offset ? " for " + dayName() : "") + (again ? " (again)" : "");
@@ -521,12 +587,15 @@ function render() {
   $("hello").textContent = offset === 1 ? "Yesterday" : offset ? vd.toLocaleDateString([], { weekday:"long" })
     : h < ROLL ? "Still up?" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : h < 22 ? "Good evening" : "Good night";
   $("today").textContent = vd.toLocaleDateString([], { weekday:"long", day:"numeric", month:"long" });
-  $("dayNext").disabled = offset === 0; $("dayPrev").disabled = offset >= MAXBACK;
-  $("pastday").hidden = offset === 0;
+  const doneOn = k => ["morning", "midday", "evening"].filter(s => onDay(k, s).length || (s === "midday" && onDay(k, "catchup").length)).length;
+  $("week").innerHTML = [6,5,4,3,2,1,0].map(o => { const d = viewDate(o), c = doneOn(dayKey(d));
+    return `<button class="wd ${o === offset ? "sel" : ""}" data-off="${o}"><small>${o === 0 ? "Today" : d.toLocaleDateString([], { weekday:"short" }).slice(0, 3)}</small><b>${d.getDate()}</b><span class="ws ${c === 3 ? "all" : c ? "some" : ""}">${STAR}</span></button>`; }).join("");
+  document.querySelectorAll(".wd").forEach(b => b.onclick = () => setOffset(+b.dataset.off));
+  $("pastday").hidden = offset < 7;
   $("pastdayText").textContent = "Logging for " + dayName() + ".";
-  const qk = viewKey(), qi = [...qk].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % QUOTES.length, q = QUOTES[qi];
-  $("quoteText").textContent = q[0] || "“" + q[1] + "”"; $("quoteTr").textContent = q[0] ? q[1] : ""; $("quoteTr").hidden = !q[0];
-  $("quoteBy").textContent = q[2];
+  const q = quoteFor(viewKey());
+  $("quoteText").textContent = "“" + q[1] + "”"; $("quoteTr").textContent = q[2]; $("quoteTr").hidden = !q[2];
+  $("quoteBy").innerHTML = "— " + esc(q[3]) + (q[4] ? ", <i>" + esc(q[4]) + "</i>" : "");
 
   // Today
   const done = { morning: todays("morning").length > 0, midday: todays("midday").length > 0 || todays("catchup").length > 0, evening: todays("evening").length > 0 };
@@ -540,7 +609,7 @@ function render() {
     const sub = t.length ? `${offset ? "Logged" : "Taken " + time(t[t.length - 1].t)}${extra}` : small ? "Missed lunch? Take it at dinner" : `${esc(s.when)} · ${count} items${meds ? ` incl. ${meds} med${meds > 1 ? "s" : ""}` : ""}`;
     return `<button class="dose ${t.length ? "taken" : ""} ${small ? "small" : ""}" data-slot="${s.id}">
       <span class="ic">${ICONS[s.icon]}</span><span class="t"><b>${s.label}</b><span class="s">${sub}</span></span>
-      <span class="go">${t.length ? "✓" : "Log"}</span></button>`;
+      <span class="mark">${STAR}</span></button>`;
   };
   const showCatchup = !todays("midday").length;
   $("doses").innerHTML = ["morning","midday","evening"].map(id => card(SLOTS.find(s => s.id === id))).join("")
@@ -551,16 +620,14 @@ function render() {
   // Routine
   const openSet = new Set([...document.querySelectorAll("#routine .row.open")].map(r => r.dataset.key));
   const row = (i, key) => {
-    const facts = [
-      ["Full name", i.full || i.name], i.brand ? ["Brand", i.brand] : null,
-      ["Per dose", [i.dose, qtyText(i.qty)].filter(Boolean).join(" · ") || "—"], ["Taken", slotsOf(i.name).join(", ") || "—"],
-      ["Food", FOOD[i.food] || "With or without food"],
-    ].filter(Boolean);
+    const chips = slotsOf(i.name).map(x => `<span class="chip slot">${esc(x)}</span>`).join("")
+      + `<span class="chip">${esc([i.dose, qtyText(i.qty)].filter(Boolean).join(" · "))}</span>`
+      + `<span class="chip ${i.food === "away" ? "away" : ""}">${esc(FOOD[i.food] || FOOD.any)}</span>`;
     return `<div class="row ${i.skip ? "skip" : ""} ${openSet.has(key) ? "open" : ""}" data-key="${key}">
       <button class="line"><span class="n">${esc(i.name)}${i.type === "med" ? '<span class="tag med">med</span>' : ""}${i.optional ? '<span class="tag">optional</span>' : ""}${i.noEvening && !i.skip ? '<span class="tag no">not at dinner</span>' : ""}</span>
       <span style="display:flex;align-items:center;gap:8px"><span class="d">${detail(i)}</span><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span></button>
-      <div class="more"><dl>${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-      ${i.why ? `<p class="why"><span class="wh">Why${WHY_DRAFT ? ' <span class="tag">draft</span>' : ""}</span>${rich(i.why)}</p>` : ""}</div></div>`;
+      <div class="more"><div class="fn">${esc(i.full || i.name)}</div>${i.brand ? `<div class="br">${esc(i.brand)}</div>` : ""}<div class="chips">${chips}</div>
+      ${i.why ? `<div class="why"><span class="wh">Why${WHY_DRAFT ? ' <span class="tag">draft</span>' : ""}</span>${i.why.split("\n\n").map(x => `<p>${rich(x)}</p>`).join("")}</div>` : ""}</div></div>`;
   };
   $("routine").innerHTML = SLOTS.map(s => {
     const list = ROUTINE[s.id] || [], meds = list.filter(i => i.type === "med"), supps = list.filter(i => i.type !== "med");
@@ -569,7 +636,11 @@ function render() {
       ${supps.length ? `<div class="kind">Supplements</div>${supps.map((i, k) => row(i, s.id + "s" + k)).join("")}` : ""}
       ${s.id === "catchup" ? `<p class="note">Same as lunch, minus Benfotiamine, D3 + K2 and B Complex.</p>` : ""}</div>`;
   }).join("");
-  document.querySelectorAll("#routine .line").forEach(b => b.onclick = () => b.parentElement.classList.toggle("open"));
+  document.querySelectorAll("#routine .line").forEach(b => b.onclick = () => {
+    const row = b.parentElement, was = row.classList.contains("open");
+    document.querySelectorAll("#routine .row.open").forEach(r => r.classList.remove("open"));
+    if (!was) { row.classList.add("open"); if (row.getBoundingClientRect().top < 0) row.scrollIntoView({ block:"start", behavior:"smooth" }); }
+  });
 
   // History: last 14 days
   $("grid").innerHTML = `<span></span>${["AM","Lunch","Dinner","PM"].map(x => `<span class="h">${x}</span>`).join("")}` + [...Array(MAXBACK + 1)].map((_, off) => {
@@ -589,8 +660,13 @@ function render() {
   $("links").innerHTML = SLOTS.map(s => `<div class="field"><span>${s.label}</span><code>${esc(base)}?log=${s.id}</code></div>`).join("");
 }
 
-$("dayPrev").onclick = () => setOffset(offset + 1);
-$("dayNext").onclick = () => setOffset(offset - 1);
+// Swipe right on Today for the day before, left for the day after.
+let sx = null, sy = 0;
+$("tab-today").addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive:true });
+$("tab-today").addEventListener("touchend", e => {
+  if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+  if (Math.abs(dx) > 70 && Math.abs(dy) < 50) setOffset(offset + (dx > 0 ? 1 : -1));
+}, { passive:true });
 $("backToday").onclick = () => setOffset(0);
 
 // ---- Download everything ----
