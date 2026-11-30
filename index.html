@@ -35,8 +35,9 @@
   .head h1 { flex:1; }
   .head .pg { width:40px; height:38px; color:var(--ink); opacity:.9; }
   .head .pg svg { width:100%; height:100%; display:block; }
-  .head + .orn { margin:2px 0 14px; }
-  .lede { font-family:var(--serif); font-style:italic; color:var(--muted); font-size:15px; margin:-6px 0 14px; text-align:center; }
+  .head + .orn { margin:6px 0 16px; }
+  .ht { flex:1; min-width:0; }
+  .lede { font-family:var(--serif); font-style:italic; color:var(--muted); font-size:14.5px; line-height:1.3; margin:3px 0 0; }
   .hero { display:flex; align-items:center; gap:14px; margin:6px 0 0; }
   .emblem { width:62px; height:58px; flex:none; color:var(--ink); margin-left:-4px; }
   .emblem svg, .wm svg { width:100%; height:100%; display:block; }
@@ -277,18 +278,16 @@
 
     <!-- ROUTINE -->
     <section id="tab-routine" hidden>
-      <div class="head"><h1>Routine</h1><span class="pg" data-logo></span></div>
+      <div class="head"><div class="ht"><h1>Routine</h1><p class="lede">What you take, and why. Tap a line for details.</p></div><span class="pg" data-logo></span></div>
       <div class="orn"><i></i><span data-star></span><i></i></div>
-      <p class="lede">What you take, and why. Tap a line for details.</p>
       <div class="card" id="routine"></div>
       <div id="routineLegend"></div>
     </section>
 
     <!-- HISTORY -->
     <section id="tab-history" hidden>
-      <div class="head"><h1>History</h1><span class="pg" data-logo></span></div>
+      <div class="head"><div class="ht"><h1>History</h1><p class="lede">Your last two weeks, in stars. Tap a day to fix it.</p></div><span class="pg" data-logo></span></div>
       <div class="orn"><i></i><span data-star></span><i></i></div>
-      <p class="lede">Your last two weeks, in stars. Tap a day to fix it.</p>
       <div class="card" style="padding:14px 16px"><div class="grid" id="grid"></div><div class="legend" id="legend"></div></div>
       <h2>Recent</h2>
       <div class="card list" id="history"></div>
@@ -296,9 +295,8 @@
 
     <!-- SETTINGS -->
     <section id="tab-settings" hidden>
-      <div class="head"><h1>Settings</h1><span class="pg" data-logo></span></div>
+      <div class="head"><div class="ht"><h1>Settings</h1><p class="lede">The small print.</p></div><span class="pg" data-logo></span></div>
       <div class="orn"><i></i><span data-star></span><i></i></div>
-      <p class="lede">The small print.</p>
       <div class="card">
         <div class="field"><span class="muted" id="who"></span><button class="link" id="signOut">Sign out</button></div>
         <div class="field"><span>Download all my data</span><button class="btn" id="exportBtn">Download</button></div>
