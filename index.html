@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Salus">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f4eee2">
+<meta name="theme-color" content="#1a1f4e">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
@@ -20,7 +20,7 @@
   }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html, body { background:var(--bg); }
-  html:has(body.night) { background:#14173a; }
+  html:has(body.night) { background:#1a1f4e; }
   body { margin:0 auto; color:var(--text); font:16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width:560px;
          padding: calc(env(safe-area-inset-top) + 8px) 16px calc(96px + env(safe-area-inset-bottom)); }
   h1 { font-family:var(--serif); font-weight:600; font-size:30px; margin:0; letter-spacing:.01em; color:var(--ink); }
@@ -41,8 +41,8 @@
   @media (prefers-color-scheme: dark) { body::after { background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .94  0 0 0 0 .91  0 0 0 0 .86  0 0 0 .55 -.18'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); opacity:.35; } }
   body.night::after { background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .94  0 0 0 0 .91  0 0 0 0 .86  0 0 0 .55 -.18'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); opacity:.35; }
   /* bedtime: deep indigo with a few stars */
-  body.night { --bg:#14173a; --card:#1d2150; --ink:#cfd2f5; --text:#efe9dc; --muted:#a3a6c6; --line:#2c3168; --soft:#262b5e; --done:#efe9dc; --done-text:#1d2150; --warn:#f0a070; --gold:#e8bc55; --star:#3c4182; --dose:#bfc2ee; }
-  .nightsky { position:absolute; left:-16px; right:-16px; top:-60px; height:230px; pointer-events:none; display:none; z-index:0; }
+  body.night { --bg:#1a1f4e; --card:#242a60; --ink:#d3d5f7; --text:#f1ebdd; --muted:#a9acd0; --line:#323879; --soft:#2c3270; --done:#efe6d2; --done-text:#1f2556; --warn:#f0a070; --gold:#e8bc55; --star:#454b92; --dose:#c3c6f0; }
+  .nightsky { position:fixed; inset:0; pointer-events:none; display:none; z-index:0; }
   body.night .nightsky { display:block; }
   .nightsky span { position:absolute; color:var(--gold); opacity:.6; animation:tw2 4s ease-in-out infinite; }
   .nightsky svg { width:100%; height:100%; display:block; }
@@ -52,16 +52,16 @@
   .hero .hd { flex:1; min-width:0; }
   .hero h1 { font-size:30px; line-height:1.1; }
   .hero .date { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); opacity:.65; font-weight:600; margin-top:3px; }
-  .week { display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; margin:16px 0 0; touch-action:pan-y; }
-  .wd { background:none; border:0; border-radius:14px; padding:7px 0 6px; display:flex; flex-direction:column; align-items:center; gap:1px; color:var(--text); }
+  .week { display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; margin:12px 0 0; touch-action:pan-y; }
+  .wd { background:none; border:0; border-radius:12px; padding:4px 0 5px; display:flex; flex-direction:column; align-items:center; gap:0; color:var(--text); }
   .wd small { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; }
-  .wd b { font-family:var(--serif); font-size:19px; font-weight:600; line-height:1.2; }
-  .wd .ws { width:10px; height:10px; color:var(--star); }
-  .wd .ws.some { color:var(--gold); opacity:.45; }
-  .wd .ws.all { color:var(--gold); }
-  .wd.sel { background:var(--ink); color:var(--bg); }
-  .wd.sel small { color:var(--bg); opacity:.75; }
-  .wd.sel .ws { color:var(--bg); opacity:.45; } .wd.sel .ws.some { color:var(--gold); opacity:.75; } .wd.sel .ws.all { color:var(--gold); opacity:1; }
+  .wd b { position:relative; display:grid; place-items:center; width:32px; height:30px; font-family:var(--serif); font-size:18px; font-weight:600; line-height:1; }
+  .wd b span { position:relative; }
+  .wd b svg { position:absolute; right:-3px; top:-2px; width:11px; height:11px; color:var(--gold); }
+  .wd b.some svg { opacity:.4; }
+  .wd b.all { color:var(--gold); }
+  .wd.sel { background:none; box-shadow:inset 0 0 0 1.5px var(--gold); }
+  .wd.sel small { color:var(--gold); }
   .pastday { margin:8px 0 0; padding:8px 12px; border-radius:12px; background:var(--soft); color:var(--ink); font-size:14px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
   .quote { position:relative; margin:18px 2px 16px; padding:12px 14px 10px; text-align:center; border:1px solid var(--star); border-radius:3px;
            box-shadow:inset 0 0 0 3px var(--bg), inset 0 0 0 4px var(--star); }
@@ -99,7 +99,7 @@
   .dose .ic { --cut:var(--ink); width:56px; height:56px; flex:none; border-radius:50%; background:var(--ink); color:var(--bg); overflow:hidden; }
   .dose .ic svg { width:100%; height:100%; display:block; }
   body.night .dose:not(.taken) .ic, .dose:not(.taken) .ic { color:#f1e8d4; }
-  body.night .dose:not(.taken) .ic { --cut:#262c64; background:#262c64; }
+  body.night .dose:not(.taken) .ic { --cut:#151a44; background:#151a44; }
   .dose .t { flex:1; min-width:0; }
   .dose b { display:block; font-family:var(--serif); font-size:22px; font-weight:600; color:var(--ink); line-height:1.15; }
   .dose .s { color:var(--muted); font-size:13.5px; }
@@ -467,8 +467,8 @@ const LOGO = `<svg viewBox="28 44 456 424" aria-hidden="true"><g filter="url(#lr
 document.querySelectorAll("[data-logo]").forEach(el => el.innerHTML = LOGO);
 document.querySelectorAll(".quote .corner").forEach(el => el.innerHTML = STAR);
 // a few stars for the bedtime sky
-$id("nightsky").innerHTML = [[6,18,9],[22,8,6],[38,30,5],[55,10,8],[70,26,5],[88,14,10],[94,40,5],[14,46,5],[80,52,6],[46,52,4]]
-  .map(([x, y, z], k) => `<span style="left:${x}%;top:${y*3}px;width:${z}px;height:${z}px;animation-delay:${k * .4}s">${STAR}</span>`).join("");
+$id("nightsky").innerHTML = [[32.8,15.3,7],[6.6,79.0,4],[50.2,4.6,5],[41.7,23.9,6],[42.3,79.6,4],[92.0,60.9,6],[39.7,93.7,4],[41.8,52.4,6],[31.3,78.5,4],[11.8,55.3,4],[8.0,6.7,4],[75.8,45.2,5],[19.1,75.1,4],[56.6,50.9,5],[71.3,28.4,4],[13.2,40.7,9],[77.0,78.7,5],[68.1,57.5,6],[77.7,7.5,4],[91.7,46.0,7],[31.4,55.9,7],[80.1,28.0,5],[22.7,28.3,7],[85.9,78.8,9],[54.3,68.1,5],[23.9,8.9,4],[55.8,91.5,7],[83.6,91.3,7],[66.2,6.1,9],[8.4,20.8,4]]
+  .map(([x, y, z], k) => `<span style="left:${x}%;top:${y}%;width:${z}px;height:${z}px;animation-delay:${(k * .37) % 4}s;opacity:${z > 6 ? .4 : .22}">${STAR}</span>`).join("");
 ["quoteStar", "quoteStar2"].forEach(id => $id(id).innerHTML = STAR);
 function $id(id) { return document.getElementById(id); }
 
@@ -681,7 +681,7 @@ function render() {
   $("streak").title = st >= 7 ? `${st} full days in a row. The hare is crowned.` : `${st} full day${st > 1 ? "s" : ""} in a row`;
   const doneOn = k => ["morning", "midday", "evening"].filter(s => onDay(k, s).length || (s === "midday" && onDay(k, "catchup").length)).length;
   $("week").innerHTML = [6,5,4,3,2,1,0].map(o => { const d = viewDate(o), c = doneOn(dayKey(d));
-    return `<button class="wd ${o === offset ? "sel" : ""}" data-off="${o}"><small>${o === 0 ? "Today" : d.toLocaleDateString([], { weekday:"short" }).slice(0, 3)}</small><b>${d.getDate()}</b><span class="ws ${c === 3 ? "all" : c ? "some" : ""}">${STAR}</span></button>`; }).join("");
+    return `<button class="wd ${o === offset ? "sel" : ""}" data-off="${o}"><small>${o === 0 ? "Today" : d.toLocaleDateString([], { weekday:"short" }).slice(0, 3)}</small><b class="${c === 3 ? "all" : c ? "some" : ""}">${c ? STAR : ""}<span>${d.getDate()}</span></b></button>`; }).join("");
   document.querySelectorAll(".wd").forEach(b => b.onclick = () => setOffset(+b.dataset.off));
   $("pastday").hidden = offset < 7;
   $("pastdayText").textContent = "Logging for " + dayName() + ".";
@@ -689,9 +689,9 @@ function render() {
   $("quoteText").textContent = "“" + q[1] + "”"; $("quoteTr").textContent = q[2]; $("quoteTr").hidden = !q[2];
   $("quoteBy").innerHTML = "— " + esc(q[3]) + (q[4] ? ", <i>" + esc(q[4]) + "</i>" : "");
 
-  const night = offset === 0 && (h >= 21 || h < ROLL);
+  const night = true; // Leonore prefers the indigo look all day
   document.body.classList.toggle("night", night);
-  document.querySelector('meta[name="theme-color"]').content = night ? "#14173a" : "#f4eee2";
+  document.querySelector('meta[name="theme-color"]').content = night ? "#1a1f4e" : "#f4eee2";
 
   // Today
   const done = { morning: todays("morning").length > 0, midday: todays("midday").length > 0 || todays("catchup").length > 0, evening: todays("evening").length > 0 };
