@@ -180,7 +180,7 @@
   .orn svg { width:12px; height:12px; }
 
   /* history */
-  .grid { display:grid; grid-template-columns: 1fr repeat(3, 58px); gap:6px 4px; align-items:center; font-size:14px; }
+  .grid { display:grid; grid-template-columns: 1fr repeat(3, 54px) 40px; gap:6px 4px; align-items:center; font-size:14px; }
   .grid .h { font-size:11px; color:var(--muted); text-align:center; text-transform:uppercase; letter-spacing:.04em; }
   .st { position:relative; width:21px; height:21px; margin:auto; color:var(--star); }
   .st.on { color:var(--gold); }
@@ -238,6 +238,92 @@
   @keyframes pop { from { transform:translate(-50%, 10px); opacity:0; } }
   .twinkle { position:fixed; pointer-events:none; color:var(--gold); z-index:9; animation:tw .9s ease-out forwards; }
   @keyframes tw { from { opacity:1; transform:translate(0,0) scale(.6) rotate(0); } to { opacity:0; transform:translate(var(--dx), var(--dy)) scale(1.1) rotate(90deg); } }
+
+  /* supplies */
+  .supcard { padding:2px 17px; }
+  .sup { border-top:1px solid var(--line); padding:10px 0 9px; }
+  .sup:first-child { border-top:0; }
+  .sup .sl { display:flex; justify-content:space-between; align-items:baseline; gap:10px; width:100%; background:none; border:0; padding:0; text-align:left; color:var(--text); font-size:15px; }
+  .sup .nm { min-width:0; }
+  .sup .br2 { display:block; font-size:11px; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; margin-top:1px; }
+  .sup .un { font-size:13px; color:var(--dose); white-space:nowrap; text-align:right; }
+  .sup .un em { font-style:normal; font-weight:700; margin-right:8px; font-size:11px; letter-spacing:.05em; text-transform:uppercase; }
+  .sup .bar { height:3px; border-radius:3px; background:var(--soft); margin:8px 0 5px; overflow:hidden; }
+  .sup .bar i { display:block; height:100%; background:var(--dose); border-radius:3px; opacity:.7; }
+  .sup .meta { font-size:12.5px; color:var(--muted); }
+  .sup.lv-low .bar i, .sup.lv-can .bar i { background:#b9a6f0; opacity:1; }
+  .sup.lv-low .un em, .sup.lv-can .un em { color:#c4b3f7; }
+  .sup.lv-refill .bar i { background:var(--gold); opacity:1; }
+  .sup.lv-refill .un em, .sup.lv-refill .un { color:var(--gold); }
+  .sup.lv-ordered .un em { color:var(--ink); }
+  .sup .fix { display:none; align-items:center; gap:8px; margin-top:10px; font-size:13px; color:var(--muted); }
+  .sup.open .fix { display:flex; }
+  .sup .fix input, .txt { font:inherit; font-size:15px; padding:7px 10px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--text); min-width:0; }
+  .sup .fix input { width:80px; margin-left:auto; }
+  .txt.num { width:110px; }
+  .small { font-size:12px; }
+  .order { display:flex; align-items:center; justify-content:space-between; gap:12px; border:1px dashed var(--line); border-radius:16px; padding:12px 14px; margin:0 0 10px; font-size:14px; }
+  .supalert { display:flex; gap:8px; align-items:center; margin:14px 2px 0; font-size:14px; color:var(--muted); background:none; border:0; text-align:left; width:100%; padding:0; }
+  .supalert b { color:var(--gold); font-weight:600; }
+  .supalert .ga { width:14px; height:14px; color:var(--gold); flex:none; }
+  .supalert .ga.soft { color:#b9a6f0; }
+  .supalert svg { width:100%; height:100%; display:block; }
+  .ldot { display:inline-block; width:6px; height:6px; border-radius:50%; margin-left:8px; vertical-align:2px; background:#b9a6f0; }
+  .ldot.refill { background:var(--gold); }
+  .patchrow { display:flex; justify-content:center; margin:12px 0 0; }
+  .patch { display:flex; align-items:center; gap:5px; background:none; border:1px solid var(--line); border-radius:999px; padding:4px 12px 4px 9px; font-size:12px; color:var(--muted); opacity:.8; }
+  .patch svg { width:16px; height:16px; }
+  .patch.on { color:#c4b3f7; border-color:#5d5aa8; background:rgba(185,166,240,.08); opacity:1; }
+  .sm { display:block; width:18px; height:18px; margin:auto; color:var(--star); opacity:.55; }
+  .sm.on { color:#a99be6; opacity:.9; }
+  .sm svg { width:100%; height:100%; display:block; }
+  .step { display:inline-flex; align-items:center; gap:10px; }
+  .step .btn { padding:4px 12px; }
+  .step b { min-width:16px; text-align:center; }
+  .oi { border-top:1px solid var(--line); padding:9px 0; }
+  .oi label { display:flex; align-items:center; gap:8px; font-size:15px; }
+  .oi .od { display:none; gap:8px; margin:8px 0 0 26px; }
+  .oi:has(input:checked) .od { display:flex; }
+  .oi .od .txt:first-child { flex:1; }
+  .shop { white-space:pre-wrap; font:inherit; font-size:13px; color:var(--muted); background:var(--bg); border-radius:12px; padding:10px 12px; margin:0; }
+  .warnl { padding-left:18px; color:var(--text); font-size:14px; }
+  .warnl li { margin:4px 0; }
+  #modal .sheet { max-height:88vh; overflow:auto; }
+  .tab.gear { flex:0 0 46px; }
+  .tab.gear svg { width:20px; height:20px; }
+  #routinePanel { display:none; }
+
+  /* desktop */
+  @media (min-width: 960px) {
+    body { max-width:none; padding-bottom:40px; }
+    main { max-width:1120px !important; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:56px; padding-top:70px !important; }
+    main > section { grid-column:1 / -1; }
+    body.wide-today #tab-today { grid-column:1; }
+    body.wide-today #tab-history { grid-column:2; display:block; }
+    body.wide-today #tab-history .head .pg { display:none; }
+    .tabs { top:0; bottom:auto; border-top:0; border-bottom:1px solid var(--line); padding:8px 24px; }
+    .tabs::before, .tabs::after { display:none; }
+    .tabs div { max-width:1120px; gap:6px; justify-content:flex-end; }
+    .tab { flex:0 0 auto; flex-direction:row; gap:7px; font-size:13px; padding:6px 12px; border-radius:10px; }
+    .tab.on { background:var(--soft); }
+    .tab[data-tab=history] { display:none; }
+    .tab.gear { flex:0 0 auto; }
+    #tab-routine { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:56px; align-items:start; }
+    #tab-routine[hidden] { display:none; }
+    #tab-routine > * { grid-column:1 / -1; }
+    #tab-routine #routine, #tab-routine #routineLegend { grid-column:1; }
+    #routinePanel { display:block; grid-column:2; grid-row:3 / span 2; position:sticky; top:80px; padding:6px 24px 14px; }
+    #routinePanel .row { border:0; }
+    #routinePanel .more { background:none; padding:0; margin:0; }
+    #routinePanel .ph { color:var(--muted); font-family:var(--serif); font-style:italic; }
+    #routine .row.open .more { display:none; }
+    #routine .row.open .line .n { color:var(--gold); }
+    #tab-supplies #supplies, #tab-settings > * { max-width:720px; }
+    #tab-supplies, #tab-settings { justify-self:center; width:100%; max-width:720px; }
+    .sheet-bg { align-items:center; }
+    .sheet { border-radius:22px; }
+    .toast { bottom:28px; }
+  }
 </style>
 </head>
 <body>
@@ -272,6 +358,8 @@
       <figure class="quote" id="quote"><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><div class="rule" id="quoteStar"></div><blockquote id="quoteText"></blockquote><div class="tr" id="quoteTr"></div><figcaption id="quoteBy"></figcaption><div class="rule" id="quoteStar2"></div></figure>
       <div class="progress"><div class="stars" id="stars"></div><span id="progressText"></span><span class="streak" id="streak" hidden></span></div>
       <div class="slots" id="doses"></div>
+      <div class="patchrow"><button class="patch" id="patchBtn"></button></div>
+      <button class="supalert" id="supAlert" hidden></button>
       <div class="rest" id="rest" hidden>All done for today. The hare can rest.</div>
       <div class="wm" data-logo></div>
     </section>
@@ -282,6 +370,7 @@
       <div class="orn"><i></i><span data-star></span><i></i></div>
       <div class="card" id="routine"></div>
       <div id="routineLegend"></div>
+      <div class="card" id="routinePanel"><p class="ph">Tap a line to read why.</p></div>
     </section>
 
     <!-- HISTORY -->
@@ -291,6 +380,13 @@
       <div class="card" style="padding:14px 16px"><div class="grid" id="grid"></div><div class="legend" id="legend"></div></div>
       <h2>Recent</h2>
       <div class="card list" id="history"></div>
+    </section>
+
+    <!-- SUPPLIES -->
+    <section id="tab-supplies" hidden>
+      <div class="head"><div class="ht"><h1>Supplies</h1><p class="lede">What's left, and when to refill.</p></div><span class="pg" data-logo></span></div>
+      <div class="orn"><i></i><span data-star></span><i></i></div>
+      <div id="supplies"></div>
     </section>
 
     <!-- SETTINGS -->
@@ -312,7 +408,8 @@
     <button class="tab on" data-tab="today"><span data-icon="today"></span>Today</button>
     <button class="tab" data-tab="routine"><span data-icon="routine"></span>Routine</button>
     <button class="tab" data-tab="history"><span data-icon="history"></span>History</button>
-    <button class="tab" data-tab="settings"><span data-icon="settings"></span>Settings</button>
+    <button class="tab" data-tab="supplies"><span data-icon="supplies"></span>Supplies</button>
+    <button class="tab gear" data-tab="settings" aria-label="Settings" title="Settings"><span data-icon="settings"></span></button>
   </div></nav>
 
   <div class="sheet-bg" id="sheet"><div class="sheet">
@@ -321,6 +418,7 @@
     <div id="sheetAsk"></div>
     <div class="actions"><button class="btn" id="sheetUndo">Undo</button><button class="primary" id="sheetClose" style="margin-left:auto">Done</button></div>
   </div></div>
+  <div class="sheet-bg" id="modal"><div class="sheet" id="modalBody"></div></div>
   <div class="toast" id="toast"><span id="toastMsg"></span><button id="undoBtn">Undo</button></div>
 
 <script src="config.js"></script>
@@ -386,12 +484,17 @@ const INFO = {
     why:"A flavonoid (a plant pigment) found in capers, onions, apples and kale. Yours comes from the flower buds of the Japanese pagoda tree (Sophora japonica), not from quince, though quince does contain a little.\n\nIt steadies mast cells and blocks the calcium signal that tells them to release histamine, tryptase and inflammatory cytokines. In lab studies on human mast cells, it worked better than cromolyn, a prescription mast-cell stabiliser.\n\nPlain quercetin is poorly absorbed; Quercefit is bound to sunflower lecithin, which the manufacturer's study found up to 20 times better absorbed. Human trials are still small, mostly in allergy." },
   "Omega 800": { full:"Omega 800 fish oil, kd-pur® triglyceride form (480 mg EPA + 320 mg DHA)", brand:"California Gold Nutrition", food:"with",
     why:"EPA and DHA replace some of the arachidonic acid in cell membranes, including in mast cells. Arachidonic acid is the raw material for prostaglandin D2 and leukotrienes, some of the most inflammatory substances mast cells release, so less of it means milder reactions.\n\nThe body also turns EPA and DHA into \"resolvins\", molecules that actively switch inflammation off. Omega-3s modestly raise heart rate variability, a marker of autonomic balance, and support a steady heart rhythm.\n\nThe kd-pur triglyceride form, purified in Germany, is better absorbed than the cheaper ethyl-ester form and very low in oxidation and contaminants. 1 softgel is maintenance; 2 is the therapeutic dose." },
-  "L-Theanine": { full:"L-Theanine, AlphaWave® 200 mg", brand:"California Gold Nutrition", food:"any",
-    why:"An amino acid from tea leaves that reaches the brain within 30 to 60 minutes.\n\nIts shape resembles glutamate, the brain's main \"go\" signal, so it gently damps glutamate activity while raising GABA, serotonin and dopamine: calm without sedation. It increases alpha brain waves (the relaxed but awake state) and lowers stress-driven heart rate and fight-or-flight activity.\n\nIn a randomised trial, 200 mg a day for 4 weeks improved sleep quality and stress symptoms. AlphaWave is a patented form tested in its own clinical studies. It pairs with magnesium glycinate because they reach calm by two different routes." },
+  "L-Theanine": { full:"L-Theanine 200 mg", brand:"Nutricost", food:"any",
+    why:"An amino acid from tea leaves that reaches the brain within 30 to 60 minutes.\n\nIts shape resembles glutamate, the brain's main \"go\" signal, so it gently damps glutamate activity while raising GABA, serotonin and dopamine: calm without sedation. It increases alpha brain waves (the relaxed but awake state) and lowers stress-driven heart rate and fight-or-flight activity.\n\nIn a randomised trial, 200 mg a day for 4 weeks improved sleep quality and stress symptoms. It pairs with magnesium glycinate because they reach calm by two different routes." },
   "L-Glutamine": { full:"L-Glutamine powder, unflavoured (5 g per scoop, 15 g in all)", brand:"Bulk", food:"away",
     why:"The most abundant amino acid in the body and the preferred fuel of the cells lining the gut, which renew every few days.\n\nIt helps keep the \"tight junctions\" between those cells sealed, so fewer food particles and microbes cross the gut wall and set off mast cells.\n\nIn a randomised trial in Gut, 15 g a day (your dose) for 8 weeks improved symptoms in about 80% of people with post-infection IBS, compared with about 6% on placebo, and brought gut permeability back to normal." },
 };
+INFO["Saffron"] = { full:"Saffron extract (affron®) 28 mg", food:"with",
+  why:"For mood and stress. In a meta-analysis of randomised trials, about 30 mg a day beat placebo and worked about as well as fluoxetine (an SSRI antidepressant) for mild-to-moderate depression. Most trials were small, so the real effect is likely somewhat smaller.\n\nIt seems to act on serotonin and dopamine, and it's also anti-inflammatory. Because it acts on serotonin, don't combine it with antidepressants without your doctor." };
+INFO["Rhodiola"] = { full:"Rhodiola rosea extract 500 mg", food:"with",
+  why:"An \"adaptogen\" root from cold mountain regions. Its compounds (rosavins and salidroside) soften the body's stress-hormone (cortisol) response and support cellular energy, so it's used for stress-related fatigue and burnout.\n\nIn a 12-week trial against sertraline, rhodiola was less powerful but caused about half as many side effects. It's mildly stimulating, so morning only." };
 Object.values(ROUTINE).forEach(list => list.forEach(i => Object.assign(i, INFO[i.name] || {})));
+const ROUTINE_PILEJE = ROUTINE.morning.find(i => i.name === "PiLeJe Rhodiola Saffron");
 ROUTINE.catchup = ROUTINE.midday.map(i => Object.assign({}, i, { skip: !!i.noEvening }));
 
 // A quote a day, chosen for you (date, quote, translation, author, source). After the last date, they cycle.
@@ -473,6 +576,8 @@ const MARK = {
 };
 const STAR = svg(`<path d="${starPath(7, 12, 12.6, 11.2, 4.9)}"/>`);
 const ICONS = {
+  supplies: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8.2 3h7.6M8 3v2.6h8V3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 5.6C6.4 6.8 5.6 8.3 5.6 10.2v8.3c0 1.5 1 2.5 2.5 2.5h7.8c1.5 0 2.5-1 2.5-2.5v-8.3c0-1.9-.8-3.4-2.4-4.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12.0 10.2L12.7 12.6L15.1 12.6L13.2 14.1L13.9 16.5L12.0 15.0L10.1 16.5L10.8 14.1L8.9 12.6L11.3 12.6Z\" fill=\"currentColor\"/></svg>",
+  smoke: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 21c-1.8-1.6-1.6-3.4 0-4.8s1.8-3.2.2-4.8\"/><path d=\"M13.5 21c-1.8-1.6-1.6-3.4 0-4.8s1.8-3.2.2-4.8c-1.4-1.4-1.2-3 .4-4.4\"/><path d=\"M18 18.5c-1.2-1.2-1-2.4.2-3.4\"/></svg>",
   // tab bar: fine line drawings
   today: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12.0 5.6L12.0 1.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M16.5 7.5L18.4 5.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M18.4 12.0L22.6 12.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M16.5 16.5L18.4 18.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12.0 18.4L12.0 22.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7.5 16.5L5.6 18.4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5.6 12.0L1.4 12.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7.5 7.5L5.6 5.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10.2 13.1q1.8 1.4 3.6 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.1\"/><circle cx=\"10.5\" cy=\"11\" r=\".6\" fill=\"currentColor\"/><circle cx=\"13.5\" cy=\"11\" r=\".6\" fill=\"currentColor\"/></svg>",
   routine: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 4h14c0 5-3 8.3-7 8.3S5 9 5 4z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 12.3v4.4M8 21c.6-2.2 2.2-3.3 4-3.3s3.4 1.1 4 3.3z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7.2 6.8c1.2 2 2.8 3 4.8 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1\"/><path d=\"M12.0 -0.1L12.4 1.2L13.7 1.6L12.4 2.0L12.0 3.3L11.6 2.0L10.3 1.6L11.6 1.2Z\" fill=\"currentColor\"/></svg>",
@@ -585,7 +690,7 @@ $("signUp").onclick = async () => {
   if (d.session) { $("loginMsg").textContent = ""; await onSignedIn(d.user); }
   else $("loginMsg").textContent = "Account created. Check your email for a confirmation link, then come back and sign in.";
 };
-$("signOut").onclick = async () => { await db.auth.signOut(); data = { log: [], pending: [] }; saveCache(); showLogin(); };
+$("signOut").onclick = async () => { await db.auth.signOut(); data = { log: [], pending: [] }; data.sup = defaultSup(); saveCache(); showLogin(); };
 const canStore = (() => { try { localStorage.setItem("salus-test", "1"); localStorage.removeItem("salus-test"); return true; } catch (e) { return false; } })();
 function showLogin() {
   $("login").hidden = false; $("app").hidden = true; $("tabs").hidden = true;
@@ -595,12 +700,18 @@ async function onSignedIn(u) {
   user = u;
   $("login").hidden = true; $("app").hidden = false; $("tabs").hidden = false;
   $("who").textContent = u.email || "Signed in";
-  render(); await sync();
+  showTab(curTab); render(); await sync();
 }
 
 // ---- Tabs ----
+const WIDE = window.matchMedia("(min-width: 960px)");
+let curTab = "today";
+WIDE.addEventListener && WIDE.addEventListener("change", () => showTab(curTab));
 function showTab(name) {
-  ["today","routine","history","settings"].forEach(t => $("tab-" + t).hidden = t !== name);
+  if (WIDE.matches && name === "history") name = "today";
+  ["today","routine","history","supplies","settings"].forEach(t => $("tab-" + t).hidden = t !== name && !(WIDE.matches && name === "today" && t === "history"));
+  document.body.classList.toggle("wide-today", WIDE.matches && name === "today");
+  curTab = name;
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
   window.scrollTo(0, 0);
 }
@@ -619,7 +730,7 @@ async function sync() {
   if (doses.error) { status("Offline: showing your saved copy. New doses will sync later."); render(); return; }
   status("");
   data.log = doses.data.map(r => ({ id: r.id, slot: r.slot, t: Date.parse(r.taken_at), source: r.source })).reverse();
-  saveCache(); render();
+  saveCache(); await pullSup(); render();
 }
 const newId = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
 const isExtra = e => String(e.source || "").startsWith("extra:");
@@ -690,8 +801,324 @@ function showSheet(slot, entry, again) {
 $("sheetClose").onclick = () => $("sheet").classList.remove("show");
 $("sheetUndo").onclick = async () => { $("sheet").classList.remove("show"); await removeEntries(sheetEntries); };
 
+const SMOKE = ICONS.smoke;
+// ======================= SUPPLIES =======================
+// Counts are a starting point (base); every logged dose after it takes pills away, every refill adds some.
+const SUPPLY = [
+  { id:"famotidine", name:"Famotidine", kind:"rx", box:30, boxes:2 },
+  { id:"fexofenadine", name:"Fexofenadine", kind:"rx", box:15, boxes:2 },
+  { id:"patch", name:"Nicotine patches", kind:"patch", box:28, boxes:1 },
+  { id:"pileje", name:"PiLeJe Rhodiola Saffron", kind:"supp", retiring:true, brand:"PiLeJe", product:"Phytostandard Rhodiole et Safran" },
+  { id:"saffron", name:"Saffron", kind:"supp", brand:"", product:"Saffron extract (affron®) 28 mg" },
+  { id:"rhodiola", name:"Rhodiola", kind:"supp", brand:"", product:"Rhodiola rosea 500 mg" },
+  { id:"magnesium", name:"Magnesium", kind:"supp", brand:"Doctor's Best", product:"High Absorption Magnesium Lysinate Glycinate 100 mg (Albion chelate)" },
+  { id:"benfo", name:"Benfotiamine + ALA", kind:"supp", brand:"California Gold Nutrition", product:"Benfotiamine + Alpha Lipoic Acid" },
+  { id:"d3k2", name:"Vitamin D3 + K2", kind:"supp", brand:"California Gold Nutrition", product:"Vitamin D3 + K2 (MK-7) 5,000 IU" },
+  { id:"pumpkin", name:"Pumpkin Seed Oil", kind:"supp", brand:"Vitamatic", product:"Pumpkin Seed Oil 1,000 mg" },
+  { id:"bcomplex", name:"B Complex", kind:"supp", brand:"Seeking Health", product:"B Complex MF (methyl-free)" },
+  { id:"vitc", name:"Vitamin C", kind:"supp", brand:"Nutricost", product:"Liposomal Vitamin C 750 mg" },
+  { id:"quercetin", name:"Quercetin", kind:"supp", brand:"California Gold Nutrition", product:"Quercetin Phytosome (Quercefit®) 250 mg" },
+  { id:"omega", name:"Omega 800", kind:"supp", brand:"California Gold Nutrition", product:"Omega 800 Fish Oil (kd-pur®)" },
+  { id:"theanine", name:"L-Theanine", kind:"supp", brand:"Nutricost", product:"L-Theanine 200 mg" },
+];
+const SUP = Object.fromEntries(SUPPLY.map(s => [s.id, s]));
+const SUP_BY_NAME = Object.fromEntries(SUPPLY.map(s => [s.name, s.id]));
+const REFILL_GAP = 26; // days between two prescription pickups (what the pharmacist allows)
+// Leonore's count on Mon 30 Nov, before the evening stack. Midday items include the pouch for 1 Dec.
+const COUNTED_AT = Date.parse("2026-11-30T20:14:00Z");
+const START = { famotidine:67, fexofenadine:35, patch:24, pileje:15, saffron:60, rhodiola:120, magnesium:125, benfo:191,
+  d3k2:107, pumpkin:98, bcomplex:61, vitc:82, quercetin:21, omega:101, theanine:237 };
+function defaultSup() {
+  return { v:1, updated:0, base:Object.fromEntries(Object.entries(START).map(([id, n]) => [id, { n, at:COUNTED_AT, adds:[] }])),
+    rx:{ famotidine:"2026-11-25", fexofenadine:"2026-11-25" }, brand:{}, orders:[], received:[] };
+}
+if (!data.sup) data.sup = defaultSup();
+const qn = i => parseInt(i.qty) || 1;
+const brandOf = id => (data.sup.brand[id] !== undefined ? data.sup.brand[id] : SUP[id].brand) || "";
+const MORNING_SEP = [
+  { name:"Saffron", dose:"28 mg", qty:"1", type:"supp" },
+  { name:"Rhodiola", dose:"500 mg", qty:"1", type:"supp" },
+];
+// Pills a logged dose uses, apart from the PiLeJe / saffron / rhodiola switch handled by the caller.
+const SWITCH = ["PiLeJe Rhodiola Saffron", "Saffron", "Rhodiola"];
+function usage(slot) {
+  const list = slot === "catchup" ? ROUTINE.catchup.filter(i => !i.skip) : (ROUTINE[slot] || []);
+  const u = {};
+  list.forEach(i => { if (i.optional || SWITCH.includes(i.name)) return; const id = SUP_BY_NAME[i.name]; if (id) u[id] = (u[id] || 0) + qn(i); });
+  return u;
+}
+function morningPills(left, u, gate) { // PiLeJe 2 a day until fewer than 2 are left, then 1 saffron + 1 rhodiola
+  if (left.pileje !== null && left.pileje >= 2 && gate("pileje")) { u.pileje = 2; return; }
+  if (gate("saffron")) u.saffron = 1; if (gate("rhodiola")) u.rhodiola = 1;
+}
+function stockLeft() {
+  const S = data.sup, left = {}, t0 = {};
+  SUPPLY.forEach(s => { const b = S.base[s.id]; left[s.id] = b ? b.n + (b.adds || []).reduce((a, x) => a + x.n, 0) : null; t0[s.id] = b ? b.at : Infinity; });
+  allDoses().forEach(e => {
+    if (e.source === "extra:patch") { if (e.t > t0.patch && left.patch !== null) left.patch -= 1; return; }
+    if (isExtra(e)) return;
+    const u = usage(e.slot);
+    if (e.slot === "morning") morningPills(left, u, id => e.t > t0[id]);
+    for (const id in u) if (e.t > t0[id] && left[id] !== null) left[id] -= u[id];
+  });
+  return left;
+}
+// Look ahead day by day: when does each one run out, and what does each day use?
+function project(left0, horizon = 420) {
+  const left = Object.assign({}, left0), last = {}, daily = [], k = lday(Date.now());
+  const doneToday = { morning:onDay(k, "morning").length > 0, midday:onDay(k, "midday").length + onDay(k, "catchup").length > 0, evening:onDay(k, "evening").length > 0 };
+  const pb = data.sup.base.patch, patchToday = allDoses().some(e => e.source === "extra:patch" && lday(e.t) === k) || (pb && lday(pb.at) === k && !(pb.adds || []).length);
+  let switchDay = null;
+  for (let d = 0; d < horizon; d++) {
+    const u = {};
+    ["morning", "midday", "evening"].forEach(s => {
+      if (d === 0 && doneToday[s]) return;
+      const x = usage(s); for (const id in x) u[id] = (u[id] || 0) + x[id];
+      if (s === "morning") { const m = {}; morningPills(left, m, () => true); if (!m.pileje && switchDay === null) switchDay = d; for (const id in m) u[id] = (u[id] || 0) + m[id]; }
+    });
+    if (!(d === 0 && patchToday)) u.patch = 1;
+    for (const id in u) {
+      if (left[id] === null || left[id] === undefined) continue;
+      if (left[id] >= u[id]) left[id] -= u[id]; else { if (last[id] === undefined) last[id] = d - 1; left[id] = 0; }
+    }
+    daily.push(u);
+  }
+  if (switchDay !== null && last.pileje === undefined) last.pileje = switchDay - 1;
+  return { last, daily, switchDay };
+}
+const dayAt = d => { const x = viewDate(0); x.setDate(x.getDate() + d); return x; };
+const fmtDay = (d, wd) => d.toLocaleDateString([], wd ? { weekday:"short", day:"numeric", month:"short" } : { day:"numeric", month:"short" });
+const keyToDate = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d, 12); };
+const daysBetween = (a, b) => Math.round((b - a) / 864e5);
+function nextRefill(id) { const k = data.sup.rx[id]; if (!k) return null; const d = keyToDate(k); d.setDate(d.getDate() + REFILL_GAP); return d; }
+let SUPSTATE = null;
+function computeSupplies() {
+  if (!data.sup) data.sup = defaultSup();
+  const left = stockLeft(), p = project(left), today = viewDate(0), onOrder = new Set();
+  data.sup.orders.forEach(o => o.items.forEach(i => onOrder.add(i.id)));
+  const items = SUPPLY.map(s => {
+    const n = left[s.id];
+    if (n === null) return null;
+    const lastD = p.last[s.id] === undefined ? 999 : p.last[s.id], days = lastD + 1;
+    const nr = nextRefill(s.id), canRefill = nr && daysBetween(today, nr) <= 0;
+    let level = "fine";
+    if (s.retiring) level = "fine";
+    else if (s.kind === "supp") level = days <= 14 ? "refill" : days <= 28 ? "low" : "fine";
+    else level = days <= 7 ? "refill" : canRefill ? "can" : "fine";
+    if (onOrder.has(s.id)) level = "ordered";
+    const starts = (s.id === "saffron" || s.id === "rhodiola") && p.switchDay > 0 ? dayAt(p.switchDay) : null;
+    const hidden = s.retiring && n < 2;
+    return { ...s, n:Math.max(0, n), days, until:dayAt(lastD), level, nr, canRefill, starts, hidden, open:lastD >= 999 };
+  }).filter(Boolean);
+  SUPSTATE = { items, p, left, byId:Object.fromEntries(items.map(i => [i.id, i])) };
+  // Once PiLeJe is finished, mornings show the separate saffron and rhodiola.
+  const piLeft = left.pileje, sepNow = piLeft !== null && piLeft < 2 && !(p.switchDay > 0);
+  const fam = ROUTINE.morning.filter(i => !SWITCH.includes(i.name));
+  ROUTINE.morning = fam.concat(sepNow ? MORNING_SEP.map(i => Object.assign({}, i, INFO[i.name] || {})) : [ROUTINE_PILEJE]);
+  return SUPSTATE;
+}
+const lvlText = { refill:"Refill now", low:"Running low", fine:"", ordered:"On its way", can:"Refill possible" };
+
+// ---- saving (kept in the routines table, one row per person) ----
+let supTimer;
+function saveSup() { data.sup.updated = Date.now(); data.supDirty = true; saveCache(); render(); clearTimeout(supTimer); supTimer = setTimeout(pushSup, 300); }
+async function pushSup() {
+  if (!db || !user || !data.supDirty) return;
+  const { error } = await db.from("routines").upsert({ user_id:user.id, items:data.sup, updated_at:new Date().toISOString() }, { onConflict:"user_id" });
+  if (!error) { data.supDirty = false; saveCache(); }
+}
+async function pullSup() {
+  if (!db || !user) return;
+  if (data.supDirty) return pushSup();
+  const r = await db.from("routines").select("items, updated_at").maybeSingle();
+  if (r.error) return;
+  const it = r.data && r.data.items;
+  if (it && it.v && it.base && (it.updated || 0) >= (data.sup.updated || 0)) { data.sup = it; saveCache(); }
+  else if (!it || !it.v) { data.supDirty = true; await pushSup(); }
+}
+
+// ---- the Supplies page ----
+const bar = i => { const span = i.kind === "supp" ? 60 : 30; return Math.max(3, Math.min(100, Math.round(i.days / span * 100))); };
+function supRow(i) {
+  const until = i.open ? "plenty" : i.days <= 0 ? "out" : "until " + fmtDay(i.until, true);
+  const unit = i.kind === "patch" ? "patches" : "left";
+  let meta = `${i.n} ${unit}`;
+  if (i.starts) meta += ` · starts ${fmtDay(i.starts)}, after PiLeJe`;
+  if (i.retiring) meta += " · then the separate saffron and rhodiola";
+  if (i.kind !== "supp") meta += i.nr ? ` · refill from ${fmtDay(i.nr, true)}` : i.kind === "patch" ? " · no prescription pickup yet" : "";
+  const b = i.kind === "supp" && brandOf(i.id) ? `<span class="br2">${esc(brandOf(i.id))}</span>` : "";
+  return `<div class="sup lv-${i.level}" data-id="${i.id}"><button class="sl"><span class="nm">${esc(i.name)}${b}</span>
+    <span class="un">${lvlText[i.level] ? `<em>${lvlText[i.level]}</em>` : ""}${until}</span></button>
+    <div class="bar"><i style="width:${bar(i)}%"></i></div><div class="meta">${meta}</div>
+    <div class="fix"><span>Counted again?</span><input type="number" inputmode="numeric" min="0" value="${i.n}"><button class="btn">Save</button></div></div>`;
+}
+function renderSupplies() {
+  const S = computeSupplies(), its = S.items.filter(i => !i.hidden);
+  const ph = its.filter(i => i.kind !== "supp"), sp = its.filter(i => i.kind === "supp");
+  const rank = { refill:0, ordered:1, low:2, can:3, fine:4 };
+  sp.sort((a, b) => rank[a.level] - rank[b.level] || a.days - b.days);
+  const orders = data.sup.orders.map(o => `<div class="order"><div><b>On its way</b><span class="muted"> · ordered ${fmtDay(new Date(o.at))}</span><div class="muted small">${o.items.map(x => esc(SUP[x.id].name)).join(", ")}</div></div><button class="primary" data-recv="${o.id}">I received it</button></div>`).join("");
+  $("supplies").innerHTML = `
+    <h2>Pharmacy</h2>
+    <div class="card supcard">${ph.map(supRow).join("")}</div>
+    <div class="actions"><button class="btn big" id="gotMeds">Got my meds</button><button class="btn big" id="gotPatches">Got patches</button></div>
+    <h2>Supplements</h2>
+    ${orders}
+    <div class="card supcard">${sp.map(supRow).join("")}</div>
+    <div class="actions"><button class="btn big" id="ordered">I ordered</button></div>
+    <h2>Going away?</h2>
+    <div class="card" style="padding:14px 17px"><p class="muted" style="margin:0 0 10px">Get the pills to pack, and a warning if anything runs out while you're away.</p><button class="btn" id="tripBtn">Plan a trip</button></div>`;
+  document.querySelectorAll(".sup .sl").forEach(b => b.onclick = () => { const r = b.parentElement, was = r.classList.contains("open"); document.querySelectorAll(".sup.open").forEach(x => x.classList.remove("open")); if (!was) r.classList.add("open"); });
+  document.querySelectorAll(".sup .fix .btn").forEach(b => b.onclick = () => {
+    const id = b.closest(".sup").dataset.id, v = parseInt(b.previousElementSibling.value);
+    if (isNaN(v) || v < 0) return; data.sup.base[id] = { n:v, at:Date.now(), adds:[] }; saveSup();
+  });
+  $("gotMeds").onclick = medsSheet; $("gotPatches").onclick = patchSheet; $("ordered").onclick = orderSheet; $("tripBtn").onclick = tripSheet;
+  document.querySelectorAll("[data-recv]").forEach(b => b.onclick = () => receiveSheet(b.dataset.recv));
+  // Today: one quiet line when something needs attention
+  const urgent = S.items.filter(i => !i.hidden && i.level === "refill"), can = S.items.filter(i => i.level === "can");
+  $("supAlert").hidden = !(urgent.length || can.length) || offset > 0;
+  $("supAlert").innerHTML = (urgent.length ? `<span class="ga">${STAR}</span><span><b>Refill now:</b> ${urgent.map(i => esc(i.name)).join(", ")}</span>` : "")
+    + (!urgent.length && can.length ? `<span class="ga soft">${STAR}</span><span>Pharmacy refill possible: ${can.map(i => esc(i.name)).join(", ")}</span>` : "");
+}
+const supLevelOf = name => { const id = SUP_BY_NAME[name], i = id && SUPSTATE && SUPSTATE.byId[id]; return i && ["refill", "low"].includes(i.level) ? i.level : ""; };
+
+// ---- sheets ----
+function openModal(html, wire) { $("modalBody").innerHTML = html; $("modal").classList.add("show"); wire && wire(); }
+function closeModal() { $("modal").classList.remove("show"); }
+$("modal").onclick = e => { if (e.target === $("modal")) closeModal(); };
+const todayKey = () => dayKey(viewDate(0));
+function addPills(id, n) { const b = data.sup.base[id] || (data.sup.base[id] = { n:0, at:Date.now(), adds:[] }); (b.adds = b.adds || []).push({ n, t:Date.now() }); }
+const stepper = (id, v) => `<span class="step" data-id="${id}"><button type="button" class="btn" data-d="-1">−</button><b>${v}</b><button type="button" class="btn" data-d="1">+</button></span>`;
+function wireSteppers() { document.querySelectorAll(".step").forEach(s => s.querySelectorAll("button").forEach(b => b.onclick = () => { const el = s.querySelector("b"); el.textContent = Math.max(0, Math.min(6, +el.textContent + +b.dataset.d)); })); }
+
+function medsSheet() {
+  const meds = SUPPLY.filter(s => s.kind === "rx");
+  openModal(`<h3>Picked up your meds</h3><p class="muted">Your monthly treatment: 2 boxes of each.</p>
+    <div class="actions"><button class="primary big" id="allMeds">I got everything</button></div>
+    <p class="q">Or only part of it? Boxes you got:</p>
+    ${meds.map(m => `<div class="field"><span>${m.name} <span class="muted small">· ${m.box} per box</span></span>${stepper(m.id, m.boxes)}</div>`).join("")}
+    <div class="actions"><button class="btn" id="modalX">Cancel</button><button class="primary" id="partMeds" style="margin-left:auto">Save</button></div>`, () => {
+    wireSteppers(); $("modalX").onclick = closeModal;
+    const save = got => { const ids = []; meds.forEach(m => { const bx = got(m); if (bx > 0) { addPills(m.id, bx * m.box); data.sup.rx[m.id] = todayKey(); ids.push(m.id); } }); saveSup(); afterPickup(ids); };
+    $("allMeds").onclick = () => save(m => m.boxes);
+    $("partMeds").onclick = () => save(m => +document.querySelector(`.step[data-id="${m.id}"] b`).textContent);
+  });
+}
+function patchSheet() {
+  openModal(`<h3>Bought patches</h3><div class="field"><span>Boxes <span class="muted small">· 28 per box</span></span>${stepper("patch", 1)}</div>
+    <p class="q">How did you get them?</p>
+    <div class="actions"><button class="primary big" id="pRx">With a prescription</button><button class="btn big" id="pOwn">Paid myself</button></div>
+    <p class="muted small">Only a prescription pickup sets the date of your next prescription refill.</p>`, () => {
+    wireSteppers();
+    const save = rx => { const bx = +document.querySelector('.step[data-id="patch"] b').textContent; if (bx > 0) addPills("patch", bx * 28); if (rx) data.sup.rx.patch = todayKey(); saveSup(); if (rx) afterPickup(["patch"]); else closeModal(); };
+    $("pRx").onclick = () => save(true); $("pOwn").onclick = () => save(false);
+  });
+}
+function afterPickup(ids) {
+  if (!ids.length) { closeModal(); return; }
+  computeSupplies();
+  const lines = ids.map(id => { const i = SUPSTATE.byId[id]; return `<li>${esc(i.name)}: refill from <b>${fmtDay(i.nr, true)}</b>${i.open ? "" : `, lasts until ${fmtDay(i.until, true)}`}</li>`; }).join("");
+  openModal(`<h3>Saved ✦</h3><ul>${lines}</ul><p class="muted">Add these dates to your calendar to get an alert on your phone.</p>
+    <div class="actions"><button class="btn" id="modalX">Not now</button><button class="primary" id="calBtn" style="margin-left:auto">Add to calendar</button></div>`, () => {
+    $("modalX").onclick = closeModal; $("calBtn").onclick = () => { addToCalendar(ids); closeModal(); };
+  });
+}
+function addToCalendar(ids) {
+  const ymd = d => dayKey(d).replace(/-/g, ""), next = d => { const x = new Date(d); x.setDate(x.getDate() + 1); return x; };
+  const ev = [], stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const groups = {};
+  ids.forEach(id => { const i = SUPSTATE.byId[id]; if (i.nr) (groups[ymd(i.nr)] = groups[ymd(i.nr)] || { d:i.nr, names:[], last:[] }).names.push(i.name); if (!i.open) (groups["L" + ymd(i.until)] = groups["L" + ymd(i.until)] || { d:i.until, names:[], last:true }).names.push(i.name); });
+  Object.values(groups).forEach((g, k) => {
+    const title = g.last === true ? `Last day of ${g.names.join(" & ")}: pharmacy today at the latest` : `Pharmacy: you can refill ${g.names.join(" & ")}`;
+    const alarm = g.last === true ? "-P6DT15H" : "PT9H";
+    ev.push(["BEGIN:VEVENT", `UID:salus-${ymd(g.d)}-${k}-${Date.now()}@salus`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${ymd(g.d)}`, `DTEND;VALUE=DATE:${ymd(next(g.d))}`,
+      `SUMMARY:${title}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${title}`, `TRIGGER:${alarm}`, "END:VALARM", "END:VEVENT"].join("\r\n"));
+  });
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Salus//EN", ...ev, "END:VCALENDAR"].join("\r\n");
+  const url = URL.createObjectURL(new Blob([ics], { type:"text/calendar" }));
+  if (/iPhone|iPad/.test(navigator.userAgent)) location.href = url;
+  else { const a = document.createElement("a"); a.href = url; a.download = "salus-pharmacy.ics"; a.click(); }
+}
+function orderSheet() {
+  computeSupplies();
+  const onOrder = new Set(data.sup.orders.flatMap(o => o.items.map(i => i.id)));
+  const list = SUPSTATE.items.filter(i => i.kind === "supp" && !i.retiring && !onOrder.has(i.id));
+  openModal(`<h3>I ordered</h3><p class="muted">Tick what you ordered. The number of pills can wait until it arrives.</p>
+    <div id="olist">${list.map(i => `<div class="oi"><label><input type="checkbox" data-id="${i.id}" ${["refill", "low"].includes(i.level) ? "checked" : ""}> ${esc(i.name)} <span class="muted small">${i.open ? "" : "· until " + fmtDay(i.until)}</span></label>
+      <div class="od"><input class="txt" data-brand="${i.id}" value="${esc(brandOf(i.id))}" placeholder="Brand"><input class="txt num" type="number" inputmode="numeric" data-n="${i.id}" placeholder="Pills (optional)"></div></div>`).join("")}</div>
+    <p class="q">Shopping list</p><pre class="shop" id="shop"></pre>
+    <div class="actions"><button class="btn" id="copyShop">Copy list</button><button class="btn" id="modalX" style="margin-left:auto">Cancel</button><button class="primary" id="saveOrder">Save order</button></div>`, () => {
+    const upd = () => { $("shop").textContent = [...document.querySelectorAll("#olist input[type=checkbox]:checked")].map(c => { const id = c.dataset.id, b = document.querySelector(`[data-brand="${id}"]`).value.trim(); return "• " + (b ? b + " — " : "") + SUP[id].product; }).join("\n") || "Nothing ticked yet."; };
+    document.querySelectorAll("#olist input").forEach(x => x.oninput = upd); upd();
+    $("copyShop").onclick = async () => { try { await navigator.clipboard.writeText($("shop").textContent); $("copyShop").textContent = "Copied ✦"; } catch (e) {} };
+    $("modalX").onclick = closeModal;
+    $("saveOrder").onclick = () => {
+      const items = [...document.querySelectorAll("#olist input[type=checkbox]:checked")].map(c => { const id = c.dataset.id, n = parseInt(document.querySelector(`[data-n="${id}"]`).value);
+        return { id, brand:document.querySelector(`[data-brand="${id}"]`).value.trim(), n:isNaN(n) ? null : n }; });
+      if (!items.length) return;
+      data.sup.orders.push({ id:newId(), at:Date.now(), items }); saveSup(); closeModal();
+    };
+  });
+}
+function receiveSheet(oid) {
+  const o = data.sup.orders.find(x => x.id === oid); if (!o) return;
+  openModal(`<h3>Order received</h3><p class="muted">How many pills of each did you get?</p>
+    ${o.items.map(x => `<div class="field"><span>${esc(SUP[x.id].name)}<span class="muted small"> · ${esc(x.brand || "")}</span></span><input class="txt num" type="number" inputmode="numeric" data-n="${x.id}" value="${x.n ?? ""}" placeholder="Pills"></div>`).join("")}
+    <p class="muted small" id="rmsg"></p>
+    <div class="actions"><button class="btn" id="modalX">Cancel</button><button class="primary" id="saveRecv" style="margin-left:auto">Add to my stock</button></div>`, () => {
+    $("modalX").onclick = closeModal;
+    $("saveRecv").onclick = () => {
+      const vals = o.items.map(x => parseInt(document.querySelector(`[data-n="${x.id}"]`).value));
+      if (vals.some(v => isNaN(v) || v < 0)) { $("rmsg").textContent = "Please fill in the number of pills for each one."; return; }
+      o.items.forEach((x, k) => { addPills(x.id, vals[k]); if (x.brand !== undefined) data.sup.brand[x.id] = x.brand; x.n = vals[k]; });
+      data.sup.orders = data.sup.orders.filter(x => x.id !== oid); data.sup.received.push(Object.assign(o, { got:Date.now() }));
+      saveSup(); closeModal();
+    };
+  });
+}
+function tripSheet() {
+  let t = {}; try { t = JSON.parse(localStorage.getItem("salus-trip")) || {}; } catch (e) {}
+  openModal(`<h3>Plan a trip</h3><div class="field"><span>First day away</span><input class="txt" type="date" id="tA" value="${t.a || ""}"></div>
+    <div class="field"><span>Last day away</span><input class="txt" type="date" id="tB" value="${t.b || ""}"></div><div id="tripOut"></div>
+    <div class="actions"><button class="primary" id="modalX" style="margin-left:auto">Done</button></div>`, () => {
+    $("modalX").onclick = closeModal;
+    const run = () => {
+      const a = $("tA").value, b = $("tB").value; if (!a || !b) { $("tripOut").innerHTML = ""; return; }
+      try { localStorage.setItem("salus-trip", JSON.stringify({ a, b })); } catch (e) {}
+      computeSupplies();
+      const today = viewDate(0), d0 = daysBetween(today, keyToDate(a)), d1 = daysBetween(today, keyToDate(b));
+      if (d1 < d0) { $("tripOut").innerHTML = `<p class="muted">The last day is before the first day.</p>`; return; }
+      if (d0 < 0) { $("tripOut").innerHTML = `<p class="muted">Pick a trip that starts today or later.</p>`; return; }
+      const nDays = d1 - d0 + 1, SPARE = 2, pack = {};
+      for (let d = d0; d <= d1 + SPARE; d++) { const u = SUPSTATE.p.daily[d] || SUPSTATE.p.daily[SUPSTATE.p.daily.length - 1]; for (const id in u) pack[id] = (pack[id] || 0) + u[id]; }
+      const warn = [];
+      SUPSTATE.items.forEach(i => {
+        if (!pack[i.id] || i.open) return;
+        const lastD = daysBetween(today, i.until);
+        if (lastD < d1) warn.push(`<li><b>${esc(i.name)}</b> runs out ${lastD < d0 ? "before you leave" : "on " + fmtDay(i.until, true) + ", during your trip"}. ${i.kind === "supp" ? "Order before you go." : i.nr ? `Refill possible from ${fmtDay(i.nr, true)}.` : "Get more before you go."}</li>`);
+        else if (i.nr && daysBetween(today, i.nr) >= d0 && daysBetween(today, i.nr) <= d1 && lastD < d1 + 7) warn.push(`<li><b>${esc(i.name)}</b>: your refill date (${fmtDay(i.nr, true)}) falls during the trip. Ask your pharmacist about an early refill.</li>`);
+      });
+      const rows = SUPPLY.filter(s => pack[s.id]).map(s => `<div class="field"><span>${esc(s.name)}</span><b>${pack[s.id]}</b></div>`).join("");
+      $("tripOut").innerHTML = `${warn.length ? `<ul class="warnl">${warn.join("")}</ul>` : `<p class="muted">✦ Nothing runs out during the trip.</p>`}
+        <p class="q">To pack, for ${nDays} day${nDays > 1 ? "s" : ""} + ${SPARE} spare</p>${rows}`;
+    };
+    $("tA").onchange = run; $("tB").onchange = run; run();
+  });
+}
+
+// ---- nicotine patch on Today ----
+function patchToday() { const k = viewKey(); return allDoses().filter(e => e.source === "extra:patch" && lday(e.t) === k); }
+function renderPatch() {
+  const on = patchToday().length > 0;
+  $("patchBtn").classList.toggle("on", on);
+  $("patchBtn").innerHTML = SMOKE + `<span>${on ? "Patch on" : "Patch"}</span>`;
+}
+$("patchBtn").onclick = async () => { const p = patchToday(); if (p.length) await removeEntries(p); else { addEntry("morning", "extra:patch"); await sync(); } };
+
 // ---- Screens ----
 function render() {
+  computeSupplies();
   const now = new Date(), h = now.getHours(), vd = viewDate();
   $("hello").textContent = offset === 1 ? "Yesterday" : offset ? vd.toLocaleDateString([], { weekday:"long" })
     : h < ROLL ? "Still up?" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : h < 22 ? "Good evening" : "Good night";
@@ -745,9 +1172,9 @@ function render() {
       + `<span class="chip">${esc([i.dose, qtyText(i.qty)].filter(Boolean).join(" · "))}</span>`
       + `<span class="chip ${i.food === "away" ? "away" : ""}">${esc(FOOD[i.food] || FOOD.any)}</span>`;
     return `<div class="row ${i.skip ? "skip" : ""} ${openSet.has(key) ? "open" : ""}" data-key="${key}">
-      <button class="line"><span class="n">${esc(i.name)}${i.type === "med" ? MARK.med : ""}${i.optional ? MARK.opt : ""}${i.noEvening && !i.skip ? MARK.lunch : ""}</span>
+      <button class="line"><span class="n">${esc(i.name)}${i.type === "med" ? MARK.med : ""}${i.optional ? MARK.opt : ""}${i.noEvening && !i.skip ? MARK.lunch : ""}${!i.skip && supLevelOf(i.name) ? `<i class="ldot ${supLevelOf(i.name)}"></i>` : ""}</span>
       <span style="display:flex;align-items:center;gap:8px"><span class="d">${detail(i)}</span><svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span></button>
-      <div class="more"><div class="fn">${esc(i.full || i.name)}</div>${i.brand ? `<div class="br">${esc(i.brand)}</div>` : ""}<div class="chips">${chips}</div>
+      <div class="more"><div class="fn">${esc(i.full || i.name)}</div>${(SUP_BY_NAME[i.name] ? brandOf(SUP_BY_NAME[i.name]) : i.brand) ? `<div class="br">${esc(SUP_BY_NAME[i.name] ? brandOf(SUP_BY_NAME[i.name]) : i.brand)}</div>` : ""}<div class="chips">${chips}</div>
       ${i.why ? `<div class="why"><span class="wh">Why${WHY_DRAFT ? ' <span class="tag">draft</span>' : ""}</span>${i.why.split("\n\n").map(x => `<p>${rich(x)}</p>`).join("")}</div>` : ""}</div></div>`;
   };
   $("routineLegend").innerHTML = `<div class="legend-r"><span>${MARK.med.replace('ico med"', 'ico med" style="margin:0 4px 0 0"')}med</span><span>${MARK.lunch.replace('ico lunch"', 'ico lunch" style="margin:0 4px 0 0"')}lunch only, skipped at dinner</span><span>${MARK.opt.replace('ico opt"', 'ico opt" style="margin:0 4px 0 0"')}optional</span></div>`;
@@ -760,26 +1187,36 @@ function render() {
   document.querySelectorAll("#routine .line").forEach(b => b.onclick = () => {
     const row = b.parentElement, was = row.classList.contains("open");
     document.querySelectorAll("#routine .row.open").forEach(r => r.classList.remove("open"));
-    if (!was) { row.classList.add("open"); if (row.getBoundingClientRect().top < 0) row.scrollIntoView({ block:"start", behavior:"smooth" }); }
+    if (!was) { row.classList.add("open"); if (!WIDE.matches && row.getBoundingClientRect().top < 0) row.scrollIntoView({ block:"start", behavior:"smooth" }); }
+    fillPanel();
   });
+  fillPanel();
 
   // History: last 14 days
-  $("grid").innerHTML = `<span></span>${["AM","Midday","PM"].map(x => `<span class="h">${x}</span>`).join("")}` + [...Array(MAXBACK + 1)].map((_, off) => {
+  $("grid").innerHTML = `<span></span>${["AM","Midday","PM","Patch"].map(x => `<span class="h">${x}</span>`).join("")}` + [...Array(MAXBACK + 1)].map((_, off) => {
     const d = viewDate(off), k = dayKey(d), label = off === 0 ? "Today" : off === 1 ? "Yesterday" : d.toLocaleDateString([], { weekday:"short", day:"numeric" });
     const glut = allDoses().some(e => e.source === "extra:glutamine" && lday(e.t) === k);
     return `<button class="day" data-off="${off}">${label}</button>` + ["morning","midday","evening"].map(s => { const on = onDay(k, s).length, cu = s === "midday" && !on && onDay(k, "catchup").length;
-      return `<span class="st ${on ? "on" : cu ? "part" : ""}" title="${cu ? "Catch-up at dinner" : slotLabel(s)}">${STAR}${s === "evening" && glut ? "<i></i>" : ""}</span>`; }).join("");
+      return `<span class="st ${on ? "on" : cu ? "part" : ""}" title="${cu ? "Catch-up at dinner" : slotLabel(s)}">${STAR}${s === "evening" && glut ? "<i></i>" : ""}</span>`; }).join("")
+      + `<span class="sm ${allDoses().some(e => e.source === "extra:patch" && lday(e.t) === k) ? "on" : ""}" title="Patch">${SMOKE}</span>`;
   }).join("");
-  $("legend").innerHTML = `<span><span class="st on">${STAR}</span>taken</span><span><span class="st part">${STAR}</span>catch-up</span><span><i></i>L-Glutamine</span>`;
+  $("legend").innerHTML = `<span><span class="st on">${STAR}</span>taken</span><span><span class="st part">${STAR}</span>catch-up</span><span><i></i>L-Glutamine</span><span><span class="sm on" style="display:inline-block;width:14px;height:14px;margin:0 4px -2px 0">${SMOKE}</span>patch</span>`;
   document.querySelectorAll("#grid .day").forEach(b => b.onclick = () => { setOffset(+b.dataset.off); showTab("today"); });
   const recent = allDoses().slice(-20).reverse();
   $("history").innerHTML = recent.length ? recent.map(e =>
     `<div class="item"><span>${isExtra(e) ? "↳ " + esc(e.source.slice(6)) : slotLabel(e.slot)}</span><span class="muted">${new Date(e.t).toLocaleDateString([], { day:"numeric", month:"short" })} ${time(e.t)}${e.source === "nfc" ? " · NFC" : ""}${data.pending.includes(e) ? " · not synced" : ""}</span></div>`
   ).join("") : `<div class="item muted">Nothing logged yet.</div>`;
 
+  renderPatch(); renderSupplies();
+
   // Settings
   const base = location.origin + location.pathname;
   $("links").innerHTML = SLOTS.map(s => `<div class="field"><span>${s.label}</span><code>${esc(base)}?log=${s.id}</code></div>`).join("");
+}
+
+function fillPanel() {
+  const o = document.querySelector("#routine .row.open .more");
+  $("routinePanel").innerHTML = o ? `<div class="row open"><div class="more">${o.innerHTML}</div></div>` : `<p class="ph">Tap a line to read why.</p>`;
 }
 
 // Swipe right on Today for the day before, left for the day after.
@@ -795,7 +1232,7 @@ $("backToday").onclick = () => setOffset(0);
 $("exportBtn").onclick = async () => {
   let rows = allDoses();
   if (db && user) { const r = await db.from("doses").select("slot, taken_at, source").order("taken_at"); if (!r.error) rows = r.data; }
-  const blob = new Blob([JSON.stringify({ routine: ROUTINE, doses: rows }, null, 2)], { type:"application/json" });
+  const blob = new Blob([JSON.stringify({ routine: ROUTINE, doses: rows, supplies: data.sup }, null, 2)], { type:"application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
   a.download = "salus-" + dayKey(Date.now()) + ".json"; a.click();
 };
